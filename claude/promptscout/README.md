@@ -1,7 +1,5 @@
 # PromptScout for Claude
 
-![PromptScout](.claude-plugin/icon.png)
-
 PromptScout shows how often AI assistants such as ChatGPT, Perplexity, Gemini and Claude mention
 your brand, which sources they cite, and what you can do to appear more often. This plugin adds
 five workflows to Claude. Two need no PromptScout account:
