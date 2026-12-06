@@ -4,6 +4,7 @@ Run from the repository root:  python3 -m unittest discover -s tests -v
 Standard library only.
 """
 
+import hashlib
 import json
 import re
 import unittest
@@ -34,6 +35,11 @@ OLD_DESCRIPTION = (
     "Check your brand's AI visibility, act on Opportunities and draft content briefs "
     "with your PromptScout account."
 )
+# The directory scan refuses images and fonts it cannot check (SL-1923): the icon is the only one.
+ICON_SHA256 = "ae3be41c4c1ff04aec02b09e6d0a08c79588f07529ebc379b5663f95dbe5bb56"
+IMAGE_FONT_SUFFIXES = {
+    ".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg", ".ico", ".woff", ".woff2", ".ttf", ".otf",
+}
 KEYWORDS = [
     "promptscout", "ai-visibility", "share-of-voice", "seo", "content-briefs", "geo",
     "aeo", "website-audit",
@@ -178,7 +184,11 @@ class ManifestTests(unittest.TestCase):
         self.assertEqual(data["homepage"], "https://www.promptscout.app")
         self.assertEqual(data["repository"], "https://github.com/lukasz-starosta/promptscout-plugins")
         self.assertEqual(data["license"], "MIT")
+        self.assertEqual(data["icon"], "./.claude-plugin/icon.png")
         self.assertTrue((PLUGIN / data["icon"]).is_file(), "icon file missing")
+        self.assertEqual(
+            hashlib.sha256((PLUGIN / data["icon"]).read_bytes()).hexdigest(), ICON_SHA256
+        )
 
     def test_mcp_servers_are_account_and_website_audit(self):
         data = json.loads(read(PLUGIN / ".mcp.json"))
@@ -221,8 +231,21 @@ class ManifestTests(unittest.TestCase):
 
     def test_version_and_keywords(self):
         plugin = json.loads(read(PLUGIN / ".claude-plugin" / "plugin.json"))
-        self.assertEqual(plugin["version"], "0.2.1")
+        self.assertEqual(plugin["version"], "0.2.2")
         self.assertEqual(plugin["keywords"], KEYWORDS)
+
+
+class PluginDirectoryTests(unittest.TestCase):
+    def test_icon_is_the_only_image_or_font(self):
+        found = sorted(
+            str(p.relative_to(PLUGIN))
+            for p in PLUGIN.rglob("*")
+            if p.is_file() and p.suffix.lower() in IMAGE_FONT_SUFFIXES
+        )
+        self.assertEqual(found, [".claude-plugin/icon.png"])
+
+    def test_no_assets_directory(self):
+        self.assertFalse((PLUGIN / "assets").exists())
 
 
 class SkillTests(unittest.TestCase):
