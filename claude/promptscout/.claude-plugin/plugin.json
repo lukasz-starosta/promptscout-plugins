@@ -1,7 +1,7 @@
 {
   "name": "promptscout",
   "displayName": "PromptScout",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "Free website check for AI search readiness, no account needed. With a PromptScout account, check your brand's AI visibility, act on Opportunities and draft content briefs.",
   "author": {
     "name": "PromptScout",
@@ -20,7 +20,6 @@
     "aeo",
     "website-audit"
   ],
-  "icon": "./.claude-plugin/icon.png",
   "supportUrl": "https://www.promptscout.app/contact",
   "privacyPolicyUrl": "https://www.promptscout.app/privacy",
   "termsOfServiceUrl": "https://www.promptscout.app/terms",
