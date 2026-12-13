@@ -15,7 +15,7 @@ first, as described under "Writes".
 ## Tools
 
 The tools come from the `promptscout` MCP server bundled with this plugin. In Claude Code their
-full names are listed below. In claude.ai and Cowork the same tools come from the PromptScout
+full names are listed below. In Claude and Cowork the same tools come from the PromptScout
 connector, under the short name after `__` (for example `promptscout_list_brands`).
 
 | Step | Full tool name | Changes data |
@@ -29,9 +29,9 @@ connector, under the short name after `__` (for example `promptscout_list_brands
 | Create new ones | `mcp__plugin_promptscout_promptscout__promptscout_generate_opportunities` | Yes |
 
 If the tools are missing or return an authentication error, tell the user to sign in to
-PromptScout: in Claude Code run `/mcp`, select `plugin:promptscout:promptscout` and follow the
-sign-in; in claude.ai open the plugin under Customize > Plugins and connect it on its
-Connectors tab. Do not continue until the tools work.
+PromptScout: in Claude, open the plugin under Customize > Plugins and connect it on its
+Connectors tab; in Claude Code, connect the plugin's `promptscout` server from the MCP server
+list. Do not continue until the tools work.
 
 ## Steps
 
@@ -47,7 +47,7 @@ Connectors tab. Do not continue until the tools work.
    `mcp__plugin_promptscout_promptscout__promptscout_get_opportunity_execution_package` for the
    steps and `mcp__plugin_promptscout_promptscout__promptscout_get_opportunity_evidence_summary`
    for the evidence. Explain what to do in plain steps, and back each claim about an AI answer
-   with the engine, the date and the source link the tools returned. Never invent any of them.
+   with the engine, the date and the source the tools returned. Never invent any of them.
 4. **Help with the work.** Offer to draft the content or outreach the execution package
    describes, in the conversation. Drafting text here changes nothing in PromptScout.
 5. **Record the outcome** only through the writes below.

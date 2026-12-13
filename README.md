@@ -79,6 +79,13 @@ in AI answers?" or run `/promptscout:checking-ai-visibility`.
 
 The plugin is then on your account in chat, Cowork and Claude Code.
 
+## Which AI writes what
+
+Opportunities, content briefs and suggested questions are written by OpenAI models, run by
+OpenAI through its API, from PromptScout's aggregated monitoring data. Visibility numbers come
+from the answers of the AI assistants PromptScout tracks; PromptScout counts them and does not
+rewrite them. The website check and the guide use no AI model.
+
 ## What the plugin reads and writes
 
 The plugin itself stores nothing and runs nothing on your computer. Everything goes through

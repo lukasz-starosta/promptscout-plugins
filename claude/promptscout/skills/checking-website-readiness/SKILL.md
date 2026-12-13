@@ -12,7 +12,7 @@ nothing in any account.
 ## Tools
 
 The tools come from the `promptscout-website-audit` MCP server bundled with this plugin. In
-Claude Code their full names are listed below. In claude.ai and Cowork the same tools appear
+Claude Code their full names are listed below. In Claude and Cowork the same tools appear
 under the short name after `__` (for example `promptscout_start_website_audit`).
 
 | Step | Full tool name |
@@ -23,23 +23,22 @@ under the short name after `__` (for example `promptscout_start_website_audit`).
 Do not use the tools of the `promptscout` account server for this skill, and do not ask the user
 to sign in to PromptScout: the website check works without an account.
 
-If these two tools are missing, say the website check is not connected in this session. In
-Claude Code, the user can run `/reload-plugins` and then `/mcp` to see whether
-`plugin:promptscout:promptscout-website-audit` is connected. Stop there.
+If these two tools are missing, say the website check is not connected in this session, and
+that the user can check the plugin's `promptscout-website-audit` server in the MCP server list.
+Stop there.
 
 ## Steps
 
-1. **Get the website.** Use the domain or URL the user gave. If they gave none, ask for one.
-   Check only the website the user asked for. If it is not a public website (for example
-   `localhost`, a private network address or an email address), say so and ask for a public
-   domain.
+1. **Get the website.** Use the website the user named. If they gave none, ask for one.
+   Check only the website the user asked for. If it is not a public website (for example a
+   private network or a computer on the user's own network), say so and ask for a public one.
 2. **Start the check.** Write one new random UUID yourself (no tool is needed) as the
    `request_key` and call
    `mcp__plugin_promptscout_promptscout-website-audit__promptscout_start_website_audit` with
    `website` and `request_key`. If the call fails or the result says to retry, call it again
    with the same `request_key`, at most twice.
 3. **Wait for the result.** While a result has `ready: false`, wait the `retry_after_seconds` it
-   gives (in Claude Code you can run `sleep` with that number of seconds in the shell), then call
+   gives, then call
    `mcp__plugin_promptscout_promptscout-website-audit__promptscout_get_website_audit` with the
    returned `reference`. Make at most four result calls in one turn. A running or ready
    acknowledgment is not a result, so never report a verdict from it. If the result is still not
@@ -57,7 +56,7 @@ Claude Code, the user can run `/reload-plugins` and then `/mcp` to see whether
 - List the items that need attention first, in this order: access, then indexing and discovery,
   then content and structure, then metadata. For each one, give:
   - **Problem**: what is wrong.
-  - **Where**: the affected page URLs and the place in the HTML, server or hosting settings.
+  - **Where**: the affected pages and the place in the HTML, server or hosting settings.
   - **Fix**: the change to make. Keep a conditional fix conditional.
   - **Why**: the reason, as the tool gave it.
 - Then list the checks that passed, one short line each.
@@ -77,7 +76,7 @@ Answer from the report first. For questions about a fix, such as llms.txt, struc
 AI crawlers, use the `aeo-geo-evidence-guide` skill.
 
 Only when the user asks what to do next, or says they have no PromptScout account, and wants to
-know whether AI assistants actually mention their brand, point them once to PromptScout's free
-check: [www.promptscout.app/get-started](https://www.promptscout.app/get-started?utm_source=claude-plugin&utm_medium=skill&utm_campaign=claude-plugin).
+know whether AI assistants actually mention their brand, tell them once that PromptScout's
+website has a free check of that.
 Do not mention it otherwise. If the user already has a PromptScout account and is signed in,
 use the `checking-ai-visibility` skill instead.
