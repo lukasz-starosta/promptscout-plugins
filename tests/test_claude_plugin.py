@@ -226,7 +226,7 @@ class ManifestTests(unittest.TestCase):
 
     def test_version_and_keywords(self):
         plugin = json.loads(read(PLUGIN / ".claude-plugin" / "plugin.json"))
-        self.assertEqual(plugin["version"], "0.2.3")
+        self.assertEqual(plugin["version"], "0.2.4")
         self.assertEqual(plugin["keywords"], KEYWORDS)
 
 
@@ -344,9 +344,9 @@ class PublishedTextTests(unittest.TestCase):
             self.assertNotRegex(text, r"(?i)growth and higher[^.]*beta", path)
 
     def test_one_free_check_pointer(self):
-        # Only the website check skill points to the free check, once; no other file does.
+        # The directory refuses web addresses in plugin text, so no file links the free check.
         for path in user_facing_files():
-            expected = 1 if path == SKILLS / "checking-website-readiness" / "SKILL.md" else 0
+            expected = 0
             self.assertEqual(read(path).count("https://www.promptscout.app/get-started"), expected, path)
             self.assertEqual(read(path).count(FREE_CHECK_URL), expected, path)
 
@@ -387,10 +387,6 @@ class PublishedTextTests(unittest.TestCase):
         )
         files = {
             ROOT / "README.md": 3,
-            PLUGIN / "README.md": 3,
-            SKILLS / "checking-ai-visibility" / "SKILL.md": 1,
-            SKILLS / "checking-website-readiness" / "SKILL.md": 1,
-            SKILLS / "aeo-geo-evidence-guide" / "SKILL.md": 0,
         }
         for path, expected in files.items():
             text = read(path)
@@ -401,7 +397,7 @@ class PublishedTextTests(unittest.TestCase):
 
     def test_readmes_keep_the_mcp_beta_line(self):
         # Both READMEs tell visitors MCP is in beta and link the tagged contact form.
-        for path, medium in ((ROOT / "README.md", "github-readme"), (PLUGIN / "README.md", "plugin-readme")):
+        for path, medium in ((ROOT / "README.md", "github-readme"),):
             prose = " ".join(read(path).split())
             self.assertIn(
                 "PromptScout MCP is in beta; if your sign-in shows no brand to approve, "
@@ -410,6 +406,34 @@ class PublishedTextTests(unittest.TestCase):
                 prose,
                 path,
             )
+
+    def test_plugin_text_has_no_commands_or_web_addresses(self):
+        # The directory's policy check (v0.2.3, refused 2026-12-09) refuses plugin text with
+        # install steps, commands, web addresses, domains or emails. The server addresses live
+        # only in .mcp.json and the links only in plugin.json; the repository README is not
+        # part of the plugin.
+        banned = [
+            re.compile(r"https?://"),
+            re.compile(r"\bwww\."),
+            re.compile(r"\b[a-z0-9-]+\.(app|com|io|net|org|dev|ai|co)\b", re.IGNORECASE),
+            re.compile(r"`/[a-z]"),
+            re.compile(r"(?m)^\s*/[a-z]"),
+            re.compile(r"\b(install|installs|installing|download|downloads|sleep|curl|npx|localhost)\b", re.IGNORECASE),
+            re.compile(r"\bURLs?\b"),
+            re.compile(r"```"),
+        ]
+        files = [PLUGIN / "README.md"] + [SKILLS / n / "SKILL.md" for n in SKILL_NAMES]
+        for path in files:
+            text = read(path)
+            for pattern in banned:
+                self.assertIsNone(pattern.search(text), f"{path.relative_to(ROOT)}: {pattern.pattern}")
+
+    def test_readmes_name_who_writes_generated_answers(self):
+        # Directory rule: a listing whose product passes requests to another AI model says so
+        # and names who runs it.
+        for path in (ROOT / "README.md", PLUGIN / "README.md"):
+            text = prose(read(path))
+            self.assertIn("written by OpenAI models, run by OpenAI through its API", text, path)
 
     def test_license_is_mit_with_trademark_note(self):
         for path in (ROOT / "LICENSE", PLUGIN / "LICENSE"):

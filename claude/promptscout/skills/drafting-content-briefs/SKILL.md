@@ -15,7 +15,7 @@ under "Write".
 ## Tools
 
 The tools come from the `promptscout` MCP server bundled with this plugin. In Claude Code their
-full names are listed below. In claude.ai and Cowork the same tools come from the PromptScout
+full names are listed below. In Claude and Cowork the same tools come from the PromptScout
 connector, under the short name after `__` (for example `promptscout_list_brands`).
 
 | Step | Full tool name | Changes data |
@@ -27,9 +27,9 @@ connector, under the short name after `__` (for example `promptscout_list_brands
 | Create a brief | `mcp__plugin_promptscout_promptscout__promptscout_generate_content_brief` | Yes |
 
 If the tools are missing or return an authentication error, tell the user to sign in to
-PromptScout: in Claude Code run `/mcp`, select `plugin:promptscout:promptscout` and follow the
-sign-in; in claude.ai open the plugin under Customize > Plugins and connect it on its
-Connectors tab. Do not continue until the tools work.
+PromptScout: in Claude, open the plugin under Customize > Plugins and connect it on its
+Connectors tab; in Claude Code, connect the plugin's `promptscout` server from the MCP server
+list. Do not continue until the tools work.
 
 ## Steps
 
@@ -42,7 +42,7 @@ Connectors tab. Do not continue until the tools work.
    it with `mcp__plugin_promptscout_promptscout__promptscout_get_content_brief` instead of
    creating a new one.
 3. **Present a brief** in this order: target prompt or topic, audience, recommended title,
-   outline (headings), points to cover, sources AI answers already cite (with links), and
+   outline (headings), points to cover, sources AI answers already cite, and
    competitors to beat. Use only what the tool returned; if a section is missing, say so.
 4. **Help write the content.** On request, draft the page or article from the brief in the
    conversation. Drafting text here changes nothing in PromptScout.

@@ -12,7 +12,7 @@ account or measure live results; it only reads the guide.
 ## Tools
 
 The tool comes from the `promptscout-website-audit` MCP server bundled with this plugin. In
-Claude Code its full name is listed below. In claude.ai and Cowork the same tool appears under
+Claude Code its full name is listed below. In Claude and Cowork the same tool appears under
 the short name after `__` (`promptscout_get_aeo_geo_guidance`).
 
 | Step | Full tool name |
@@ -20,8 +20,8 @@ the short name after `__` (`promptscout_get_aeo_geo_guidance`).
 | Read the guide | `mcp__plugin_promptscout_promptscout-website-audit__promptscout_get_aeo_geo_guidance` |
 
 Do not ask the user to sign in to PromptScout for this skill. If the tool is missing, say the
-guide is not connected in this session. In Claude Code, the user can run `/reload-plugins` and
-then `/mcp` to see whether `plugin:promptscout:promptscout-website-audit` is connected.
+guide is not connected in this session, and that the user can check the plugin's
+`promptscout-website-audit` server in the MCP server list.
 
 ## Steps
 
@@ -59,7 +59,7 @@ then `/mcp` to see whether `plugin:promptscout:promptscout-website-audit` is con
 - Start with a direct answer in one or two short sentences.
 - Give the next steps as a short list, one instruction per step, then the way to check the
   result.
-- List the sources the guide returned with their titles and links, and say what each one
+- List the sources the guide returned with their titles as the tool returned them, and say what each one
   covers. Never add a source, number or timeline the guide did not return.
 - Say the guide was reviewed on its `reviewedOn` date and is general advice: it is not a
   measurement of the user's website, citations or visibility.

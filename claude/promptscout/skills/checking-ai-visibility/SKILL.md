@@ -10,7 +10,7 @@ This skill only reads data. It never changes anything in the user's PromptScout 
 ## Tools
 
 The tools come from the `promptscout` MCP server bundled with this plugin. In Claude Code their
-full names are listed below. In claude.ai and Cowork the same tools come from the PromptScout
+full names are listed below. In Claude and Cowork the same tools come from the PromptScout
 connector, under the short name after `__` (for example `promptscout_list_brands`).
 
 | Step | Full tool name |
@@ -25,15 +25,15 @@ connector, under the short name after `__` (for example `promptscout_list_brands
 | Tracked prompts | `mcp__plugin_promptscout_promptscout__promptscout_list_prompts` |
 
 If the tools are missing or return an authentication error, tell the user to sign in to
-PromptScout: in Claude Code run `/mcp`, select `plugin:promptscout:promptscout` and follow the
-sign-in; in claude.ai open the plugin under Customize > Plugins and connect it on its
-Connectors tab. Do not continue until the tools work.
+PromptScout: in Claude, open the plugin under Customize > Plugins and connect it on its
+Connectors tab; in Claude Code, connect the plugin's `promptscout` server from the MCP server
+list. Do not continue until the tools work.
 
 ## Steps
 
 1. **Pick the brand.** Call `mcp__plugin_promptscout_promptscout__promptscout_list_brands`.
    - No brands: say the account has not granted any brand to Claude yet, and that the user can
-     sign in again and grant one, or add a brand at [www.promptscout.app](https://www.promptscout.app/?utm_source=claude-plugin&utm_medium=skill&utm_campaign=claude-plugin). Stop there.
+     sign in again and grant one, or add a brand on PromptScout's website. Stop there.
    - One brand: use it and name it in your answer.
    - Several brands: list them by name and ask which one to check, unless the user already named
      one.
@@ -55,12 +55,12 @@ Connectors tab. Do not continue until the tools work.
 - Lead with the main number: the brand's share of voice and its rank among competitors, with the
   period it covers.
 - Every claim about what an AI engine said names the **engine**, the **date** of the check, and
-  the **source link** it cited, exactly as the tool returned them. Quote the answer text when the
-  tool returns it. Never invent or guess an engine, date or URL; if the tool did not return one,
+  the **source** it cited, exactly as the tool returned them. Quote the answer text when the
+  tool returns it. Never invent or guess an engine, date or source; if the tool did not return one,
   say it is not available.
 - Show competitors in a short table: brand, share of voice, rank, change since the previous
   period when the tool returns it.
-- List the most cited sources with their links, and say whether each one mentions the user's
+- List the most cited sources as the tool returned them, and say whether each one mentions the user's
   brand when the data shows it.
 - Give confidence as High, Medium or Low, based on how many prompts and engines the numbers
   cover, not as a precise percentage.
