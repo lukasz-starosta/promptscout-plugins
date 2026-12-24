@@ -57,17 +57,19 @@ public pages of the website you name, plus its robots.txt and sitemap, and chang
 your account, it reads your brands, visibility data, Opportunities and content briefs through
 PromptScout's account server. Through the same server, Claude can:
 
-- **Create** a brand, by running the free check; a prompt; new Opportunities; a content brief.
-- **Change** a prompt; prompt groups; which prompts are on; which AI engines are asked; the
-  state of an Opportunity (mark it done or dismiss it).
-- **Delete** a prompt.
+- **Create** a brand, by running the free check; a prompt; a prompt group; new Opportunities;
+  a content brief.
+- **Change** a prompt; the name of a prompt group; which prompts are on; which AI engines are
+  asked; the state of an Opportunity (mark it done or dismiss it).
+- **Delete** a prompt; a prompt group.
 - **Send** feedback to PromptScout.
 
 The plugin does not publish anything, pay for anything or change anyone's access.
 
-You approve write permissions when you connect. Managing prompts and prompt groups, changing AI
-engines, creating Opportunities and marking one done need them. Creating a content brief needs
-its own permission.
+You approve write permissions when you connect. One covers running the free check, managing
+prompts and prompt groups, and changing AI engines. One covers creating Opportunities, marking one
+done and dismissing one. One covers creating a content brief. Sending feedback needs no write
+permission.
 
 The plugin's skills use only five of these: running the free check, which adds a brand to your
 account and asks one prompt, creating Opportunities, marking one done, dismissing one, and

@@ -106,23 +106,28 @@ KNOWN_TOOLS = ACCOUNT_TOOLS | AUDIT_TOOLS
 # Wording that gates a write on the user's explicit yes.
 CONFIRMATION_GATE = re.compile(r"only after the (user's next message clearly confirms|explicit confirmation)")
 
-# Every account server tool that changes or sends something (task SL-2457), with the line both
+# Every account server tool that changes or sends something (task SL-2457), with the lines both
 # READMEs carry for it: the action that starts the line, and the words that name the tool's effect.
 # Claude's directory refuses a version whose README leaves one out (DP_TAG_BOUNCE, 2026-12-24).
 # When the server gets a new tool that writes, add it here and to both READMEs.
 README_WRITE_LINES = {
-    "promptscout_run_free_check": ("Create", "a brand, by running the free check"),
-    "promptscout_create_prompt": ("Create", "a prompt;"),
-    "promptscout_generate_opportunities": ("Create", "new Opportunities"),
-    "promptscout_generate_content_brief": ("Create", "a content brief"),
-    "promptscout_update_prompt": ("Change", "a prompt;"),
-    "promptscout_manage_prompt_group": ("Change", "prompt groups"),
-    "promptscout_set_prompt_enabled": ("Change", "which prompts are on"),
-    "promptscout_update_ai_providers": ("Change", "which AI engines are asked"),
-    "promptscout_complete_opportunity": ("Change", "mark it done"),
-    "promptscout_reject_opportunity": ("Change", "dismiss it"),
-    "promptscout_delete_prompt": ("Delete", "a prompt."),
-    "promptscout_submit_feedback": ("Send", "feedback to PromptScout"),
+    "promptscout_run_free_check": (("Create", "a brand, by running the free check"),),
+    "promptscout_create_prompt": (("Create", "a prompt;"),),
+    "promptscout_generate_opportunities": (("Create", "new Opportunities"),),
+    "promptscout_generate_content_brief": (("Create", "a content brief"),),
+    "promptscout_update_prompt": (("Change", "a prompt;"),),
+    # One tool, three effects: it creates, renames and deletes a group.
+    "promptscout_manage_prompt_group": (
+        ("Create", "a prompt group"),
+        ("Change", "the name of a prompt group"),
+        ("Delete", "a prompt group"),
+    ),
+    "promptscout_set_prompt_enabled": (("Change", "which prompts are on"),),
+    "promptscout_update_ai_providers": (("Change", "which AI engines are asked"),),
+    "promptscout_complete_opportunity": (("Change", "mark it done"),),
+    "promptscout_reject_opportunity": (("Change", "dismiss it"),),
+    "promptscout_delete_prompt": (("Delete", "a prompt;"),),
+    "promptscout_submit_feedback": (("Send", "feedback to PromptScout"),),
 }
 WRITE_TOOLS = set(README_WRITE_LINES)
 README_WRITE_SECTIONS = (
@@ -431,9 +436,23 @@ class ReadmeWritesTests(unittest.TestCase):
             # One list item per action: "- **Delete** a prompt." up to the next item or paragraph.
             items = re.findall(r"(?ms)^ *- \*\*(\w+)\*\* (.*?)(?=^ *- |^\s*$|\Z)", body)
             lines = {action: prose(text) for action, text in items}
-            for tool, (action, words) in README_WRITE_LINES.items():
-                with self.subTest(readme=str(path.relative_to(ROOT)), tool=tool):
-                    self.assertIn(words, lines.get(action, ""))
+            for tool, effects in README_WRITE_LINES.items():
+                for action, words in effects:
+                    with self.subTest(readme=str(path.relative_to(ROOT)), tool=tool, action=action):
+                        self.assertIn(words, lines.get(action, ""))
+
+    def test_permissions_match_the_connect_screen(self):
+        # The server asks for one write permission per group of tools, and none for feedback.
+        for path, body in self.bodies():
+            text = prose(body)
+            for line in (
+                "You approve write permissions when you connect.",
+                "One covers running the free check, managing prompts and prompt groups, and changing AI engines.",
+                "One covers creating Opportunities, marking one done and dismissing one.",
+                "One covers creating a content brief.",
+                "Sending feedback needs no write permission.",
+            ):
+                self.assertIn(line, text, path)
 
     def test_directory_words_and_limits(self):
         for path, body in self.bodies():
