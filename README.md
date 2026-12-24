@@ -108,9 +108,25 @@ PromptScout's two MCP servers.
 - **Reads**, with the access you grant when you sign in: the brands you granted, their setup status, share of voice, competitor rankings,
   cited sources and threads, tracked AI engines and prompts, search performance, AI traffic to
   your site, Opportunities with their steps and evidence, and content briefs.
-- **Writes**, each only after you confirm it in the conversation: running the free check, which
-  adds a brand to your account and asks one prompt, marking an Opportunity done, dismissing an
-  Opportunity, asking PromptScout to create new Opportunities, and creating a content brief.
+- **Writes**, with your PromptScout account. Claude can:
+  - **Create** a brand, by running the free check; a prompt; new Opportunities; a content brief.
+  - **Change** a prompt; prompt groups; which prompts are on; which AI engines are asked; the
+    state of an Opportunity (mark it done or dismiss it).
+  - **Delete** a prompt.
+  - **Send** feedback to PromptScout.
+
+The plugin does not publish anything, pay for anything or change anyone's access.
+
+You approve write permissions when you connect. Managing prompts and prompt groups, changing AI
+engines, creating Opportunities and marking one done need them. Creating a content brief needs
+its own permission.
+
+The plugin's skills use only five of these: running the free check, which adds a brand to your
+account and asks one prompt, creating Opportunities, marking one done, dismissing one, and
+creating a content brief. Each skill tells Claude to ask you first and wait for your yes.
+Claude can also use any of these tools without a skill when you ask for it, and then no skill
+makes it ask first. In every case, your own Claude settings decide whether Claude asks before it
+uses a tool.
 
 PromptScout handles your data under its privacy policy: https://www.promptscout.app/privacy.
 
