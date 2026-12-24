@@ -34,8 +34,10 @@ list. Do not continue until the tools work.
 ## Steps
 
 1. **Pick the brand.** Call `mcp__plugin_promptscout_promptscout__promptscout_list_brands`. If
-   there are several brands and the user did not name one, ask which one. If there are none, say
-   the account has not granted any brand to Claude yet and stop.
+   there are several brands and the user did not name one, ask which one. If there are no brands,
+   or the tool says the account has none, offer the free check in one sentence: it adds their
+   brand from its website and asks AI assistants one prompt. If the user wants it, follow the `checking-ai-visibility` skill, which
+   asks for the website and a clear yes first.
 2. **Look for an existing brief first.** Call
    `mcp__plugin_promptscout_promptscout__promptscout_list_content_briefs` and show the briefs
    with their title, topic or prompt, and date. If one already matches what the user wants, open

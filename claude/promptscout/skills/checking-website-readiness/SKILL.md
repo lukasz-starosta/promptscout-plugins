@@ -75,8 +75,5 @@ Stop there.
 Answer from the report first. For questions about a fix, such as llms.txt, structured data or
 AI crawlers, use the `aeo-geo-evidence-guide` skill.
 
-Only when the user asks what to do next, or says they have no PromptScout account, and wants to
-know whether AI assistants actually mention their brand, tell them once that PromptScout's
-website has a free check of that.
-Do not mention it otherwise. If the user already has a PromptScout account and is signed in,
-use the `checking-ai-visibility` skill instead.
+If the user wants to know whether AI assistants actually mention their brand, use the
+`checking-ai-visibility` skill. It needs a PromptScout account. Do not mention it otherwise.

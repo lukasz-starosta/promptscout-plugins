@@ -36,11 +36,15 @@ list. Do not continue until the tools work.
 ## Steps
 
 1. **Pick the brand.** Call `mcp__plugin_promptscout_promptscout__promptscout_list_brands`. If
-   there are several brands and the user did not name one, ask which one. If there are none, say
-   the account has not granted any brand to Claude yet and stop.
+   there are several brands and the user did not name one, ask which one. If there are no brands,
+   or the tool says the account has none, offer the free check in one sentence: it adds their
+   brand from its website and asks AI assistants one prompt. If the user wants it, follow the `checking-ai-visibility` skill, which
+   asks for the website and a clear yes first.
 2. **Read the current Opportunities.** Call
    `mcp__plugin_promptscout_promptscout__promptscout_get_current_opportunities` and show them as
    a numbered list: title, what it targets (prompt, engine or source) and its status.
+   - If the tool says the account does not include Opportunities, say what the tool said, once,
+     and nothing more. Do not offer to create new ones.
    - If there are none, say so. Offer to create new ones, which is the "Create new Opportunities"
      write below. Do not create them without that confirmation.
 3. **Open one Opportunity.** When the user picks one, call

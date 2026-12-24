@@ -51,11 +51,21 @@ AUDIT_TOOLS = {
     "promptscout_get_aeo_geo_guidance",
 }
 
-# The one plan rule both READMEs state (founder decision D-330, 2026-11-11).
+# The one plan rule both READMEs state (promptscout main 0714bf264, packages/app/lib/mcp/plan-rule.ts).
 PLAN_RULE = (
-    "Any PromptScout account with a brand can connect, on any plan. Free gets part of the visibility "
-    "data, Starter gets all of it, and Growth and higher also get Opportunities and content briefs."
+    "Any PromptScout account can connect, on any plan. Free has the free check, brands, prompts, "
+    "engines and cited domains. Starter adds share of voice, rankings, cited threads and "
+    "Opportunities. Growth and higher add more Opportunities and content briefs."
 )
+# The section both READMEs carry about PromptScout's own line in results on a free account.
+OFFER_HEADING = "## PromptScout's own offer"
+OFFER_TEXT = (
+    "On a free PromptScout account, some results end with one line from PromptScout about its paid "
+    "plan and a discount on the first month. PromptScout writes that line, not Claude."
+)
+# The engines PromptScout asks. Claude is not one of them.
+ENGINES = "ChatGPT, Perplexity, Gemini, Google AI Overviews and Copilot"
+FREE_CHECK_TOOL = "promptscout_run_free_check"
 
 # The one free-check pointer, allowed only in the website check skill.
 FREE_CHECK_URL = (
@@ -83,6 +93,7 @@ ACCOUNT_TOOLS = {
     "promptscout_list_content_briefs",
     "promptscout_get_content_brief",
     "promptscout_generate_content_brief",
+    "promptscout_run_free_check",
 }
 KNOWN_TOOLS = ACCOUNT_TOOLS | AUDIT_TOOLS
 # Wording that gates a write on the user's explicit yes.
@@ -93,6 +104,7 @@ WRITE_TOOLS = {
     "promptscout_reject_opportunity",
     "promptscout_generate_opportunities",
     "promptscout_generate_content_brief",
+    "promptscout_run_free_check",
 }
 
 # Words that must not appear in user-facing text (skills and READMEs).
@@ -226,7 +238,7 @@ class ManifestTests(unittest.TestCase):
 
     def test_version_and_keywords(self):
         plugin = json.loads(read(PLUGIN / ".claude-plugin" / "plugin.json"))
-        self.assertEqual(plugin["version"], "0.2.4")
+        self.assertEqual(plugin["version"], "0.2.5")
         self.assertEqual(plugin["keywords"], KEYWORDS)
 
 
@@ -310,7 +322,7 @@ class SkillTests(unittest.TestCase):
                 "promptscout_generate_opportunities",
             },
             "drafting-content-briefs": {"promptscout_generate_content_brief"},
-            "checking-ai-visibility": set(),
+            "checking-ai-visibility": {FREE_CHECK_TOOL},
             "checking-website-readiness": set(),
             "aeo-geo-evidence-guide": set(),
         }
@@ -329,11 +341,94 @@ class SkillTests(unittest.TestCase):
                 self.assertRegex(prose, CONFIRMATION_GATE)
 
 
+class FreeCheckTests(unittest.TestCase):
+    """Somebody without a brand or a result is led to the free check, after a clear yes."""
+
+    def free_check_section(self):
+        found = [
+            prose(body) for heading, body in sections(skill_text("checking-ai-visibility"))
+            if heading == "### Run the free check"
+        ]
+        self.assertEqual(len(found), 1)
+        return found[0]
+
+    def test_no_brand_leads_to_the_free_check_in_every_account_skill(self):
+        for name in ACCOUNT_SKILLS:
+            step = re.search(r"(?ms)^1\. \*\*Pick the brand\.\*\*.*?(?=^2\. )", skill_text(name))
+            self.assertIsNotNone(step, name)
+            text = prose(step.group(0))
+            match = re.search(r"(?i)\bno brands?\b", text)
+            self.assertIsNotNone(match, name)
+            after = text[match.start():]
+            self.assertIn("offer the free check", after, name)
+            # The free check comes before any other way out, such as signing in again.
+            other = after.find("sign in again")
+            if other != -1:
+                self.assertLess(after.index("offer the free check"), other, name)
+            self.assertNotRegex(text, r"(?i)\bstop\b", name)
+            self.assertNotIn("PromptScout's website", text, name)
+            if name != "checking-ai-visibility":
+                self.assertIn("`checking-ai-visibility`", after, name)
+
+    def test_no_result_yet_leads_to_the_free_check(self):
+        text = prose(skill_text("checking-ai-visibility"))
+        self.assertRegex(text, r"No check has run yet: offer the free check")
+
+    def test_free_check_waits_for_yes_to_a_sentence_with_website_and_brand(self):
+        text = self.free_check_section()
+        question = re.search(r'"([^"]*\(yes/no\))"', text)
+        self.assertIsNotNone(question)
+        for needle in ("<website>", "add", "brand", "PromptScout account", "one prompt"):
+            self.assertIn(needle, question.group(1))
+        self.assertRegex(text, CONFIRMATION_GATE)
+        self.assertIn("does not count as confirmation", text)
+        # The question comes before the instruction to call the tool.
+        self.assertLess(question.start(), CONFIRMATION_GATE.search(text).start())
+
+    def test_readmes_name_the_free_check_as_a_write(self):
+        for path, heading in (
+            (ROOT / "README.md", "## What the plugin reads and writes"),
+            (PLUGIN / "README.md", "## What it reads and writes"),
+        ):
+            body = prose(dict(sections(read(path)))[heading])
+            self.assertIn("running the free check, which adds a brand to your account", body, path)
+
+    def test_no_skill_repeats_the_offer(self):
+        for name in SKILL_NAMES:
+            self.assertNotRegex(skill_text(name), r"(?i)discount|first month|paid|free trial|\$\d", name)
+
+
 class PublishedTextTests(unittest.TestCase):
-    def test_no_pricing_or_schedule_words(self):
-        # The READMEs may state the one plan rule and nothing else about plans.
+    def test_engines_are_the_five_promptscout_asks(self):
+        for path in (ROOT / "README.md", PLUGIN / "README.md"):
+            text = prose(read(path))
+            self.assertIn(f"PromptScout shows how often {ENGINES} mention your brand", text, path)
+            self.assertIn("It does not ask Claude", text, path)
+        text = prose(skill_text("checking-ai-visibility"))
+        self.assertIn(f"PromptScout asks {ENGINES}. It does not ask Claude", text)
         for path in user_facing_files():
-            text = prose(read(path)).replace(PLAN_RULE, "")
+            self.assertNotRegex(
+                prose(read(path)), r"Claude (\w+ )?mentions?\b|\b(and|or) Claude mention", path)
+
+    def test_opportunities_do_not_need_growth(self):
+        for path in published_files():
+            self.assertNotRegex(prose(read(path)), r"(?i)growth and higher also get", path)
+
+    def test_tracked_prompts_are_not_called_questions(self):
+        for path in user_facing_files():
+            self.assertNotRegex(prose(read(path)), r"(?i)(suggested|tracked) questions?", path)
+
+    def test_readmes_name_promptscouts_own_offer(self):
+        for path in (ROOT / "README.md", PLUGIN / "README.md"):
+            body = prose(dict(sections(read(path)))[OFFER_HEADING])
+            self.assertEqual(body, OFFER_TEXT, path)
+
+    def test_no_pricing_or_schedule_words(self):
+        # The READMEs may state the one plan rule and the offer notice, and nothing else about plans.
+        for path in user_facing_files():
+            text = prose(read(path))
+            if path.name == "README.md":
+                text = text.replace(PLAN_RULE, "").replace(OFFER_TEXT, "")
             hits = FORBIDDEN_WORDS.findall(text)
             self.assertFalse(hits, f"{path.relative_to(ROOT)}: {hits}")
 
@@ -400,7 +495,7 @@ class PublishedTextTests(unittest.TestCase):
         for path, medium in ((ROOT / "README.md", "github-readme"),):
             prose = " ".join(read(path).split())
             self.assertIn(
-                "PromptScout MCP is in beta; if your sign-in shows no brand to approve, "
+                "PromptScout MCP is in beta; if the sign-in does not work, "
                 "[contact us](https://www.promptscout.app/contact?utm_source=claude-plugin"
                 f"&utm_medium={medium}&utm_campaign=claude-plugin).",
                 prose,
@@ -421,6 +516,7 @@ class PublishedTextTests(unittest.TestCase):
             re.compile(r"\b(install|installs|installing|download|downloads|sleep|curl|npx|localhost)\b", re.IGNORECASE),
             re.compile(r"\bURLs?\b"),
             re.compile(r"```"),
+            re.compile(r"!\[|<img\b"),
         ]
         files = [PLUGIN / "README.md"] + [SKILLS / n / "SKILL.md" for n in SKILL_NAMES]
         for path in files:

@@ -1,8 +1,9 @@
 # PromptScout plugins
 
-PromptScout shows how often AI assistants such as ChatGPT, Perplexity, Gemini and Claude mention
-your brand, which sources they cite, and what you can do to appear more often. This repository
-holds PromptScout's plugins for AI assistants, one folder per plugin target:
+PromptScout shows how often ChatGPT, Perplexity, Gemini, Google AI Overviews and Copilot mention
+your brand, which sources they cite, and what you can do to appear more often. It does not ask
+Claude. This repository holds PromptScout's plugins for AI assistants, one folder per plugin
+target:
 
 | Folder | Target | Status |
 | :- | :- | :- |
@@ -26,8 +27,9 @@ PromptScout account:
 
 Three work with your PromptScout account:
 
-- **checking-ai-visibility**: lists the brands you granted, then reads share of voice, competitor
-  rankings and cited sources. Answers name the AI engine, the date and the source link.
+- **checking-ai-visibility**: runs the free check when you have no brand or no result yet, after
+  you confirm. With results, it reads share of voice, competitor rankings and cited sources.
+  Answers name the AI engine, the date and the source link.
 - **acting-on-opportunities**: reads your current Opportunities and the steps for one, then marks
   it done or dismisses it only after you confirm.
 - **drafting-content-briefs**: lists and reads your content briefs, and creates a new one only
@@ -44,9 +46,12 @@ only: it does not measure whether AI assistants cite or recommend your website.
 
 The account skills connect to PromptScout's hosted MCP server at
 `https://mcp.promptscout.app/mcp`, and you sign in to PromptScout the first time Claude uses it.
-Any PromptScout account with a brand can connect, on any plan. Free gets part of the visibility
-data, Starter gets all of it, and Growth and higher also get Opportunities and content briefs.
-PromptScout MCP is in beta; if your sign-in shows no brand to approve, [contact us](https://www.promptscout.app/contact?utm_source=claude-plugin&utm_medium=github-readme&utm_campaign=claude-plugin).
+Any PromptScout account can connect, on any plan. Free has the free check, brands, prompts,
+engines and cited domains. Starter adds share of voice, rankings, cited threads and
+Opportunities. Growth and higher add more Opportunities and content briefs.
+
+On a free account you can connect without a brand and ask Claude to run your free check.
+PromptScout MCP is in beta; if the sign-in does not work, [contact us](https://www.promptscout.app/contact?utm_source=claude-plugin&utm_medium=github-readme&utm_campaign=claude-plugin).
 
 ### Install in Claude Code
 
@@ -79,9 +84,14 @@ in AI answers?" or run `/promptscout:checking-ai-visibility`.
 
 The plugin is then on your account in chat, Cowork and Claude Code.
 
+## PromptScout's own offer
+
+On a free PromptScout account, some results end with one line from PromptScout about its paid
+plan and a discount on the first month. PromptScout writes that line, not Claude.
+
 ## Which AI writes what
 
-Opportunities, content briefs and suggested questions are written by OpenAI models, run by
+Opportunities, content briefs and suggested prompts are written by OpenAI models, run by
 OpenAI through its API, from PromptScout's aggregated monitoring data. Visibility numbers come
 from the answers of the AI assistants PromptScout tracks; PromptScout counts them and does not
 rewrite them. The website check and the guide use no AI model.
@@ -98,9 +108,9 @@ PromptScout's two MCP servers.
 - **Reads**, with the access you grant when you sign in: the brands you granted, their setup status, share of voice, competitor rankings,
   cited sources and threads, tracked AI engines and prompts, search performance, AI traffic to
   your site, Opportunities with their steps and evidence, and content briefs.
-- **Writes**, each only after you confirm it in the conversation: marking an Opportunity done,
-  dismissing an Opportunity, asking PromptScout to create new Opportunities, and creating a
-  content brief.
+- **Writes**, each only after you confirm it in the conversation: running the free check, which
+  adds a brand to your account and asks one prompt, marking an Opportunity done, dismissing an
+  Opportunity, asking PromptScout to create new Opportunities, and creating a content brief.
 
 PromptScout handles your data under its privacy policy: https://www.promptscout.app/privacy.
 
