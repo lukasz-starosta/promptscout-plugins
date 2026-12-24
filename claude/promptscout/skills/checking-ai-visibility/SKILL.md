@@ -1,11 +1,16 @@
 ---
 name: checking-ai-visibility
-description: Check how visible a brand is in AI answers with PromptScout. Use for questions like "How visible is my brand in AI answers?", how often ChatGPT, Perplexity, Gemini or Claude mention the user's brand, how it compares with competitors, its share of voice, or which sources and threads AI answers cite. Load it before answering even when the PromptScout server is not connected or needs sign-in, because it gives the exact sign-in steps.
+description: Check how visible a brand is in AI answers with PromptScout. Use for questions like "How visible is my brand in AI answers?", how often ChatGPT, Perplexity, Gemini, Google AI Overviews or Copilot mention the user's brand, a first free check of a brand, how it compares with competitors, its share of voice, or which sources and threads AI answers cite. Load it before answering even when the PromptScout server is not connected or needs sign-in, because it gives the exact sign-in steps.
 ---
 
 # Checking AI visibility
 
-This skill only reads data. It never changes anything in the user's PromptScout account.
+PromptScout asks ChatGPT, Perplexity, Gemini, Google AI Overviews and Copilot. It does not ask
+Claude. An account can track fewer engines, so name only the engines the tools return.
+
+This skill reads data freely. It changes the user's PromptScout account in only one way, the free
+check, which adds a brand. That needs the user's explicit confirmation first, as described under
+"Write".
 
 ## Tools
 
@@ -13,16 +18,17 @@ The tools come from the `promptscout` MCP server bundled with this plugin. In Cl
 full names are listed below. In Claude and Cowork the same tools come from the PromptScout
 connector, under the short name after `__` (for example `promptscout_list_brands`).
 
-| Step | Full tool name |
-| :- | :- |
-| List brands | `mcp__plugin_promptscout_promptscout__promptscout_list_brands` |
-| Check setup | `mcp__plugin_promptscout_promptscout__promptscout_get_brand_setup_status` |
-| Share of voice | `mcp__plugin_promptscout_promptscout__promptscout_read_share_of_voice` |
-| Competitor rankings | `mcp__plugin_promptscout_promptscout__promptscout_read_competitor_rankings` |
-| Cited sources | `mcp__plugin_promptscout_promptscout__promptscout_read_sources` |
-| Cited threads | `mcp__plugin_promptscout_promptscout__promptscout_read_cited_threads` |
-| AI engines tracked | `mcp__plugin_promptscout_promptscout__promptscout_read_ai_providers` |
-| Tracked prompts | `mcp__plugin_promptscout_promptscout__promptscout_list_prompts` |
+| Step | Full tool name | Changes data |
+| :- | :- | :- |
+| List brands | `mcp__plugin_promptscout_promptscout__promptscout_list_brands` | No |
+| Check setup | `mcp__plugin_promptscout_promptscout__promptscout_get_brand_setup_status` | No |
+| Share of voice | `mcp__plugin_promptscout_promptscout__promptscout_read_share_of_voice` | No |
+| Competitor rankings | `mcp__plugin_promptscout_promptscout__promptscout_read_competitor_rankings` | No |
+| Cited sources | `mcp__plugin_promptscout_promptscout__promptscout_read_sources` | No |
+| Cited threads | `mcp__plugin_promptscout_promptscout__promptscout_read_cited_threads` | No |
+| AI engines tracked | `mcp__plugin_promptscout_promptscout__promptscout_read_ai_providers` | No |
+| Tracked prompts | `mcp__plugin_promptscout_promptscout__promptscout_list_prompts` | No |
+| Free check | `mcp__plugin_promptscout_promptscout__promptscout_run_free_check` | Yes |
 
 If the tools are missing or return an authentication error, tell the user to sign in to
 PromptScout: in Claude, open the plugin under Customize > Plugins and connect it on its
@@ -32,28 +38,66 @@ list. Do not continue until the tools work.
 ## Steps
 
 1. **Pick the brand.** Call `mcp__plugin_promptscout_promptscout__promptscout_list_brands`.
-   - No brands: say the account has not granted any brand to Claude yet, and that the user can
-     sign in again and grant one, or add a brand on PromptScout's website. Stop there.
+   - No brands, or a reply that the account has no brand yet: offer the free check and ask for
+     the website, then follow "Run the free check" below. If the user says their brand is already
+     in PromptScout, they can sign in again and approve it instead.
    - One brand: use it and name it in your answer.
    - Several brands: list them by name and ask which one to check, unless the user already named
      one.
 2. **Check the setup when data looks empty.** If a read below returns no data, call
-   `mcp__plugin_promptscout_promptscout__promptscout_get_brand_setup_status` and tell the user
-   which setup step is missing instead of reporting zero visibility.
+   `mcp__plugin_promptscout_promptscout__promptscout_get_brand_setup_status`. Never report
+   missing data as zero visibility.
+   - A check is still running: say so and offer to look again later.
+   - No check has run yet: offer the free check for this brand and follow "Run the free check"
+     below.
+   - Anything else: tell the user which setup step is missing.
 3. **Read the core numbers** for that brand:
    - `mcp__plugin_promptscout_promptscout__promptscout_read_share_of_voice`
    - `mcp__plugin_promptscout_promptscout__promptscout_read_competitor_rankings`
    - `mcp__plugin_promptscout_promptscout__promptscout_read_sources`
+
+   If a tool says the account does not include its data, say what the tool said, once, and answer
+   from the reads that do work. If the free check has already finished, show its result too, as
+   described under "Run the free check".
 4. **Go deeper only when asked or when it explains a number:**
    `mcp__plugin_promptscout_promptscout__promptscout_read_ai_providers` for which engines are
    tracked, `mcp__plugin_promptscout_promptscout__promptscout_list_prompts` for which prompts
    are tracked, and `mcp__plugin_promptscout_promptscout__promptscout_read_cited_threads` for
    the discussion threads AI answers cite.
 
+## Write
+
+### Run the free check
+
+Tool: `mcp__plugin_promptscout_promptscout__promptscout_run_free_check`.
+
+This adds the user's brand to their PromptScout account and asks one prompt. Follow this rule
+every time:
+
+- Ask for the brand's website if the user has not named it. Never guess it.
+- Then ask: "I will add <website> as a brand to your PromptScout account and ask AI assistants one
+  prompt that a buyer might use. Shall I start? (yes/no)" and end your turn. If the brand is
+  already in the account, name it and its website, and say that the check asks one prompt for it
+  instead.
+- Call the tool only after the user's next message clearly confirms it, such as "yes" or "go
+  ahead". This is the explicit confirmation.
+- A request made before you asked this does not count as confirmation. Naming the website is not a
+  yes. Silence, a question, "maybe" or a change of subject means no: do not call the tool.
+- After the call, read the result as the tool's description and reply say. While answers are
+  missing, call it again for the same website when the reply says so: this continues the same
+  check and needs no new confirmation. If it is still not finished, say so and offer to look again
+  later.
+- Show each engine's result as the tool returned it, with the link to the answer. Say that this is
+  one prompt, not a share of voice.
+- To show a check that has already finished, call the tool again for the same website. Do this
+  without a new question only when the setup status or this conversation shows that the check has
+  finished.
+- If the call failed or the tool refused, say what it said and do not retry without asking again.
+
 ## How to answer
 
-- Lead with the main number: the brand's share of voice and its rank among competitors, with the
-  period it covers.
+- When share of voice is available, lead with it: the brand's share of voice and its rank among
+  competitors, with the period it covers. Otherwise lead with the free check's result.
 - Every claim about what an AI engine said names the **engine**, the **date** of the check, and
   the **source** it cited, exactly as the tool returned them. Quote the answer text when the
   tool returns it. Never invent or guess an engine, date or source; if the tool did not return one,
@@ -65,5 +109,6 @@ list. Do not continue until the tools work.
 - Give confidence as High, Medium or Low, based on how many prompts and engines the numbers
   cover, not as a precise percentage.
 - Say what was not checked, such as engines or prompts PromptScout does not track for this brand.
-- End with one suggested next step, such as reviewing Opportunities with the
-  `acting-on-opportunities` skill.
+- End with one suggested next step that this account can use, such as opening a cited source or,
+  when the account includes Opportunities, reviewing them with the `acting-on-opportunities`
+  skill.
