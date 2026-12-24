@@ -450,7 +450,7 @@ class ReadmeWritesTests(unittest.TestCase):
             self.assertIn("The plugin's skills use only five of these", text, path)
             self.assertIn("Each skill tells Claude to ask you first and wait for your yes.", text, path)
             self.assertIn("Claude can also use any of these tools without a skill", text, path)
-            self.assertIn("your own Claude settings decide whether Claude asks", text, path)
+            self.assertIn("Your own Claude settings decide whether a tool needs your approval", text, path)
             # The 0.2.5 wording promised a confirmation for every write.
             self.assertNotRegex(
                 text, r"(?i)writes only after you confirm|each only after you confirm|always asks?\b", path)

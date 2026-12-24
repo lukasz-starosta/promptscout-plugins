@@ -72,9 +72,8 @@ its own permission.
 The plugin's skills use only five of these: running the free check, which adds a brand to your
 account and asks one prompt, creating Opportunities, marking one done, dismissing one, and
 creating a content brief. Each skill tells Claude to ask you first and wait for your yes.
-Claude can also use any of these tools without a skill when you ask for it, and then no skill
-makes it ask first. In every case, your own Claude settings decide whether Claude asks before it
-uses a tool.
+Claude can also use any of these tools without a skill when you ask for it. Then no skill tells
+it to ask first. Your own Claude settings decide whether a tool needs your approval before it runs.
 
 PromptScout's privacy policy is linked from its website.
 
