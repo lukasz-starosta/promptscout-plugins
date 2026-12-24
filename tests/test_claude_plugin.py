@@ -94,18 +94,46 @@ ACCOUNT_TOOLS = {
     "promptscout_get_content_brief",
     "promptscout_generate_content_brief",
     "promptscout_run_free_check",
+    "promptscout_create_prompt",
+    "promptscout_update_prompt",
+    "promptscout_delete_prompt",
+    "promptscout_set_prompt_enabled",
+    "promptscout_manage_prompt_group",
+    "promptscout_update_ai_providers",
+    "promptscout_submit_feedback",
 }
 KNOWN_TOOLS = ACCOUNT_TOOLS | AUDIT_TOOLS
 # Wording that gates a write on the user's explicit yes.
 CONFIRMATION_GATE = re.compile(r"only after the (user's next message clearly confirms|explicit confirmation)")
 
-WRITE_TOOLS = {
-    "promptscout_complete_opportunity",
-    "promptscout_reject_opportunity",
-    "promptscout_generate_opportunities",
-    "promptscout_generate_content_brief",
-    "promptscout_run_free_check",
+# Every account server tool that changes or sends something (task SL-2457), with the lines both
+# READMEs carry for it: the action that starts the line, and the words that name the tool's effect.
+# Claude's directory refuses a version whose README leaves one out (DP_TAG_BOUNCE, 2026-12-24).
+# When the server gets a new tool that writes, add it here and to both READMEs.
+README_WRITE_LINES = {
+    "promptscout_run_free_check": (("Create", "a brand, by running the free check"),),
+    "promptscout_create_prompt": (("Create", "a prompt;"),),
+    "promptscout_generate_opportunities": (("Create", "new Opportunities"),),
+    "promptscout_generate_content_brief": (("Create", "a content brief"),),
+    "promptscout_update_prompt": (("Change", "a prompt;"),),
+    # One tool, three effects: it creates, renames and deletes a group.
+    "promptscout_manage_prompt_group": (
+        ("Create", "a prompt group"),
+        ("Change", "the name of a prompt group"),
+        ("Delete", "a prompt group"),
+    ),
+    "promptscout_set_prompt_enabled": (("Change", "which prompts are on"),),
+    "promptscout_update_ai_providers": (("Change", "which AI engines are asked"),),
+    "promptscout_complete_opportunity": (("Change", "mark it done"),),
+    "promptscout_reject_opportunity": (("Change", "dismiss it"),),
+    "promptscout_delete_prompt": (("Delete", "a prompt;"),),
+    "promptscout_submit_feedback": (("Send", "feedback to PromptScout"),),
 }
+WRITE_TOOLS = set(README_WRITE_LINES)
+README_WRITE_SECTIONS = (
+    (ROOT / "README.md", "## What the plugin reads and writes"),
+    (PLUGIN / "README.md", "## What it reads and writes"),
+)
 
 # Words that must not appear in user-facing text (skills and READMEs).
 FORBIDDEN_WORDS = re.compile(
@@ -238,7 +266,7 @@ class ManifestTests(unittest.TestCase):
 
     def test_version_and_keywords(self):
         plugin = json.loads(read(PLUGIN / ".claude-plugin" / "plugin.json"))
-        self.assertEqual(plugin["version"], "0.2.5")
+        self.assertEqual(plugin["version"], "0.2.6")
         self.assertEqual(plugin["keywords"], KEYWORDS)
 
 
@@ -386,16 +414,65 @@ class FreeCheckTests(unittest.TestCase):
         self.assertLess(question.start(), CONFIRMATION_GATE.search(text).start())
 
     def test_readmes_name_the_free_check_as_a_write(self):
-        for path, heading in (
-            (ROOT / "README.md", "## What the plugin reads and writes"),
-            (PLUGIN / "README.md", "## What it reads and writes"),
-        ):
+        for path, heading in README_WRITE_SECTIONS:
             body = prose(dict(sections(read(path)))[heading])
             self.assertIn("running the free check, which adds a brand to your account", body, path)
 
     def test_no_skill_repeats_the_offer(self):
         for name in SKILL_NAMES:
             self.assertNotRegex(skill_text(name), r"(?i)discount|first month|paid|free trial|\$\d", name)
+
+
+class ReadmeWritesTests(unittest.TestCase):
+    """Both READMEs say everything the account server can change or send."""
+
+    def bodies(self):
+        for path, heading in README_WRITE_SECTIONS:
+            yield path, dict(sections(read(path)))[heading]
+
+    def test_every_write_tool_has_its_line(self):
+        self.assertEqual(len(WRITE_TOOLS), 12)
+        for path, body in self.bodies():
+            # One list item per action: "- **Delete** a prompt." up to the next item or paragraph.
+            items = re.findall(r"(?ms)^ *- \*\*(\w+)\*\* (.*?)(?=^ *- |^\s*$|\Z)", body)
+            lines = {action: prose(text) for action, text in items}
+            for tool, effects in README_WRITE_LINES.items():
+                for action, words in effects:
+                    with self.subTest(readme=str(path.relative_to(ROOT)), tool=tool, action=action):
+                        self.assertIn(words, lines.get(action, ""))
+
+    def test_permissions_match_the_connect_screen(self):
+        # The server asks for one write permission per group of tools, and none for feedback.
+        for path, body in self.bodies():
+            text = prose(body)
+            for line in (
+                "You approve write permissions when you connect.",
+                "One covers running the free check, managing prompts and prompt groups, and changing AI engines.",
+                "One covers creating Opportunities, marking one done and dismissing one.",
+                "One covers creating a content brief.",
+                "Sending feedback needs no write permission.",
+            ):
+                self.assertIn(line, text, path)
+
+    def test_directory_words_and_limits(self):
+        for path, body in self.bodies():
+            text = prose(body)
+            self.assertRegex(text, r"(?i)\bdelete\b", path)
+            self.assertRegex(text, r"(?i)\bsend\b", path)
+            self.assertIn(
+                "The plugin does not publish anything, pay for anything or change anyone's access.",
+                text, path)
+
+    def test_confirmation_is_promised_for_the_skills_only(self):
+        for path, body in self.bodies():
+            text = prose(body)
+            self.assertIn("The plugin's skills use only five of these", text, path)
+            self.assertIn("Each skill tells Claude to ask you first and wait for your yes.", text, path)
+            self.assertIn("Claude can also use any of these tools without a skill", text, path)
+            self.assertIn("Your own Claude settings decide whether a tool needs your approval", text, path)
+            # The 0.2.5 wording promised a confirmation for every write.
+            self.assertNotRegex(
+                text, r"(?i)writes only after you confirm|each only after you confirm|always asks?\b", path)
 
 
 class PublishedTextTests(unittest.TestCase):

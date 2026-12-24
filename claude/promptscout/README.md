@@ -55,10 +55,29 @@ rewrite them. The website check and the guide use no AI model.
 The plugin stores nothing and runs nothing on your computer. The website check reads up to five
 public pages of the website you name, plus its robots.txt and sitemap, and changes nothing. With
 your account, it reads your brands, visibility data, Opportunities and content briefs through
-PromptScout's account server. It writes only after you confirm in the conversation: running
-the free check, which adds a brand to your account and asks one prompt, marking an Opportunity
-done, dismissing one, asking PromptScout to create new Opportunities, and creating a content
-brief. PromptScout's privacy policy is linked from its website.
+PromptScout's account server. Through the same server, Claude can:
+
+- **Create** a brand, by running the free check; a prompt; a prompt group; new Opportunities;
+  a content brief.
+- **Change** a prompt; the name of a prompt group; which prompts are on; which AI engines are
+  asked; the state of an Opportunity (mark it done or dismiss it).
+- **Delete** a prompt; a prompt group.
+- **Send** feedback to PromptScout.
+
+The plugin does not publish anything, pay for anything or change anyone's access.
+
+You approve write permissions when you connect. One covers running the free check, managing
+prompts and prompt groups, and changing AI engines. One covers creating Opportunities, marking one
+done and dismissing one. One covers creating a content brief. Sending feedback needs no write
+permission.
+
+The plugin's skills use only five of these: running the free check, which adds a brand to your
+account and asks one prompt, creating Opportunities, marking one done, dismissing one, and
+creating a content brief. Each skill tells Claude to ask you first and wait for your yes.
+Claude can also use any of these tools without a skill when you ask for it. Then no skill tells
+it to ask first. Your own Claude settings decide whether a tool needs your approval before it runs.
+
+PromptScout's privacy policy is linked from its website.
 
 ## Support
 
