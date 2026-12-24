@@ -76,8 +76,9 @@ every time:
 
 - Ask for the brand's website if the user has not named it. Never guess it.
 - Then ask: "I will add <website> as a brand to your PromptScout account and ask AI assistants one
-  prompt that a buyer might use. Shall I start? (yes/no)" and end your turn. If the brand is already in the
-  account, name it and its website, and say that the check asks one prompt for it instead.
+  prompt that a buyer might use. Shall I start? (yes/no)" and end your turn. If the brand is
+  already in the account, name it and its website, and say that the check asks one prompt for it
+  instead.
 - Call the tool only after the user's next message clearly confirms it, such as "yes" or "go
   ahead". This is the explicit confirmation.
 - A request made before you asked this does not count as confirmation. Naming the website is not a
