@@ -1,9 +1,9 @@
 # PromptScout plugins
 
-PromptScout shows how often ChatGPT, Perplexity, Gemini, Google AI Overviews and Copilot mention
-your brand, which sources they cite, and what you can do to appear more often. It does not ask
-Claude. This repository holds PromptScout's plugins for AI assistants, one folder per plugin
-target:
+PromptScout shows how often ChatGPT, Gemini, Google AI Overviews, Perplexity and Bing Copilot
+mention your brand, which pages they cite for your competitors, and what to write and where to
+share it. It does not ask Claude. This repository holds PromptScout's plugins for AI
+assistants, one folder per plugin target:
 
 | Folder | Target | Status |
 | :- | :- | :- |
@@ -48,9 +48,10 @@ only: it does not measure whether AI assistants cite or recommend your website.
 
 The account skills connect to PromptScout's hosted MCP server at
 `https://mcp.promptscout.app/mcp`, and you sign in to PromptScout the first time Claude uses it.
-Any PromptScout account can connect, on any plan. Free has the free check, brands, prompts,
-engines and cited domains. Starter adds share of voice, rankings, cited threads and
-Opportunities. Growth and higher add more Opportunities and content briefs.
+Any PromptScout account can connect, on any plan. Free has the free check, one Opportunity from
+its answers, brands, prompts, AI engines and cited domains. Starter adds share of voice, rankings,
+cited threads and new Opportunities once a week. Growth and higher add more Opportunities and
+content briefs.
 
 Every account can also read its brand's Visibility and the AI answers to its prompts. On Free,
 Visibility is how many answers of the latest check mentioned, cited and recommended your brand.

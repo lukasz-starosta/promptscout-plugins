@@ -1,0 +1,20 @@
+[
+  {
+    "path": "/README.md",
+    "live_url": "https://github.com/lukasz-starosta/promptscout-plugins/blob/main/README.md",
+    "behind_login": false,
+    "screens": [
+      "readme-account",
+      "readme-intro"
+    ]
+  },
+  {
+    "path": "/claude/promptscout/README.md",
+    "live_url": "https://github.com/lukasz-starosta/promptscout-plugins/blob/main/claude/promptscout/README.md",
+    "behind_login": false,
+    "screens": [
+      "plugin-readme-account",
+      "plugin-readme-intro"
+    ]
+  }
+]

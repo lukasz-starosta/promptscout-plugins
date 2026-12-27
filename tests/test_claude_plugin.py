@@ -51,11 +51,11 @@ AUDIT_TOOLS = {
     "promptscout_get_aeo_geo_guidance",
 }
 
-# The one plan rule both READMEs state (promptscout main 0714bf264, packages/app/lib/mcp/plan-rule.ts).
+# The one plan rule both READMEs state (promptscout fd62a8425, packages/app/content/docs/mcp.md).
 PLAN_RULE = (
-    "Any PromptScout account can connect, on any plan. Free has the free check, brands, prompts, "
-    "engines and cited domains. Starter adds share of voice, rankings, cited threads and "
-    "Opportunities. Growth and higher add more Opportunities and content briefs."
+    "Any PromptScout account can connect, on any plan. Free has the free check, one Opportunity "
+    "from its answers, brands, prompts, AI engines and cited domains. Starter adds share of voice, "
+    "rankings, cited threads and new Opportunities once a week. Growth and higher add more Opportunities and content briefs."
 )
 # The section both READMEs carry about PromptScout's own line in results on a free account.
 OFFER_HEADING = "## PromptScout's own offer"
@@ -63,8 +63,13 @@ OFFER_TEXT = (
     "On a free PromptScout account, some results end with one line from PromptScout about its paid "
     "plan and a discount on the first month. PromptScout writes that line, not Claude."
 )
-# The engines PromptScout asks. Claude is not one of them.
-ENGINES = "ChatGPT, Perplexity, Gemini, Google AI Overviews and Copilot"
+# The engines PromptScout asks, named and ordered as on its website. Claude is not one of them.
+ENGINES = "ChatGPT, Gemini, Google AI Overviews, Perplexity and Bing Copilot"
+# The first sentence of both READMEs.
+FIRST_SENTENCE = (
+    f"PromptScout shows how often {ENGINES} mention your brand, which pages they cite for your "
+    "competitors, and what to write and where to share it."
+)
 FREE_CHECK_TOOL = "promptscout_run_free_check"
 
 # The one free-check pointer, allowed only in the website check skill.
@@ -268,7 +273,7 @@ class ManifestTests(unittest.TestCase):
 
     def test_version_and_keywords(self):
         plugin = json.loads(read(PLUGIN / ".claude-plugin" / "plugin.json"))
-        self.assertEqual(plugin["version"], "0.2.7")
+        self.assertEqual(plugin["version"], "0.2.8")
         self.assertEqual(plugin["keywords"], KEYWORDS)
 
 
@@ -475,6 +480,63 @@ class NewReadsTests(unittest.TestCase):
         self.assertIn("Never send account data", text)
 
 
+class FreeOpportunityTests(unittest.TestCase):
+    """A free account's one Opportunity, the `freeOpportunity` block, is shown and never written to."""
+
+    def rule(self, name, heading):
+        """The one list item of the section that covers `freeOpportunity`."""
+        body = dict(sections(skill_text(name)))[heading]
+        items = re.findall(r"(?ms)^ *- .*?(?=^ *- |^\d+\. |^\s*$|\Z)", body)
+        found = [prose(item) for item in items if "`freeOpportunity`" in item]
+        self.assertEqual(len(found), 1, name)
+        return found[0]
+
+    def rules(self):
+        return {
+            "acting-on-opportunities": self.rule("acting-on-opportunities", "## Steps"),
+            "checking-ai-visibility": self.rule("checking-ai-visibility", "### Run the free check"),
+        }
+
+    def test_it_comes_before_the_rule_for_an_account_without_opportunities(self):
+        step = re.search(
+            r"(?ms)^2\. \*\*Read the current Opportunities\.\*\*.*?(?=^3\. )",
+            skill_text("acting-on-opportunities"))
+        self.assertIsNotNone(step)
+        text = prose(step.group(0))
+        free = text.index("If the reply holds `freeOpportunity`, show that Opportunity first")
+        locked = text.index("Otherwise, if the tool says the account does not include Opportunities")
+        none = text.index("Otherwise, if there are none")
+        self.assertLess(free, locked)
+        self.assertLess(locked, none)
+
+    def test_it_comes_after_the_engines_results_of_the_free_check(self):
+        text = prose(dict(sections(skill_text("checking-ai-visibility")))["### Run the free check"])
+        self.assertLess(
+            text.index("Show each engine's result"),
+            text.index("If the result holds `freeOpportunity`, show that Opportunity after the engines' results"))
+
+    def test_it_is_shown_in_full_then_help_then_more_opportunities(self):
+        for name, text in self.rules().items():
+            with self.subTest(skill=name):
+                self.assertIn("title, steps, why, page and AI engine as returned", text)
+                self.assertIn("Leave out what is empty and never guess it", text)
+                self.assertIn("If its `basis` is `general`, say that it does not come from an AI answer", text)
+                self.assertLess(
+                    text.index("offer to help with the work"),
+                    text.index("say once what the tool said about more Opportunities"))
+
+    def test_it_is_not_sent_to_the_open_done_or_dismiss_tools(self):
+        rules = self.rules()
+        self.assertIn(
+            "It has no ID, so never call the tools that open an Opportunity, mark it done or dismiss it.",
+            rules["acting-on-opportunities"])
+        self.assertIn(
+            "It has no ID, so never open it, mark it done or dismiss it with the tools.",
+            rules["checking-ai-visibility"])
+        for name, text in rules.items():
+            self.assertEqual(tool_names(text), set(), name)
+
+
 class ReadmeWritesTests(unittest.TestCase):
     """Both READMEs say everything the account server can change or send."""
 
@@ -531,13 +593,21 @@ class PublishedTextTests(unittest.TestCase):
     def test_engines_are_the_five_promptscout_asks(self):
         for path in (ROOT / "README.md", PLUGIN / "README.md"):
             text = prose(read(path))
-            self.assertIn(f"PromptScout shows how often {ENGINES} mention your brand", text, path)
+            self.assertEqual(text.count(FIRST_SENTENCE), 1, path)
+            # Nothing but the heading comes before it.
+            self.assertRegex(text, rf"^# [\w ]+ {re.escape(FIRST_SENTENCE)}", path)
             self.assertIn("It does not ask Claude", text, path)
         text = prose(skill_text("checking-ai-visibility"))
         self.assertIn(f"PromptScout asks {ENGINES}. It does not ask Claude", text)
+        self.assertIn(f"how often {ENGINES.replace(' and ', ' or ')} mention the user's brand", text)
         for path in user_facing_files():
             self.assertNotRegex(
                 prose(read(path)), r"Claude (\w+ )?mentions?\b|\b(and|or) Claude mention", path)
+
+    def test_copilot_is_always_bing_copilot(self):
+        files = [p for p in PLUGIN.rglob("*") if p.is_file()] + published_files()
+        for path in files:
+            self.assertNotRegex(prose(read(path)), r"(?i)(?<!\bBing )\bCopilot", path)
 
     def test_opportunities_do_not_need_growth(self):
         for path in published_files():
