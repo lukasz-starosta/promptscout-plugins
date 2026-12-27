@@ -61,7 +61,8 @@ rewrite them. The website check and the guide use no AI model.
 
 The plugin stores nothing and runs nothing on your computer. The website check reads up to five
 public pages of the website you name, plus its robots.txt and sitemap, and changes nothing.
-Claude may send the guide your question in your own words; it is matched in memory and not stored.
+The plugin tells Claude to send the guide only the name of a topic, or a fixed question with the
+name of an AI assistant or crawler, never your own words.
 With your account, the plugin reads your brands, visibility data, AI answers to your prompts,
 Opportunities with their results and content briefs through PromptScout's account
 server. Through the same server, Claude can:

@@ -27,8 +27,9 @@ guide is not connected in this session, and that the user can check the plugin's
 
 1. **Pick the question.** Call
    `mcp__plugin_promptscout_promptscout-website-audit__promptscout_get_aeo_geo_guidance` with
-   the one `question` ID that matches what the user asked. If the user names an AI assistant or an
-   AI crawler, skip the table and send their own question, as described below it:
+   the one `question` ID that matches what the user asked. If the user asks how to appear in an
+   AI assistant they name, or about an AI crawler they name, skip the table and send a fixed
+   sentence, as described below it:
 
    | The user asks | `question` |
    | :- | :- |
@@ -47,17 +48,27 @@ guide is not connected in this session, and that the user can check the plugin's
    | How long results take | `time-to-results` |
    | Updating a page or writing a new one | `update-existing-content` |
 
-   When no ID fits, or the user names an assistant or a crawler (for example Perplexity, Claude,
-   Bing Copilot or GPTBot), send their question as `question`, in their own words and in up to
-   1,000 characters. Leave out names, contact details and any other personal data. Never send account
+   For a named assistant or crawler (for example Perplexity, Claude, Bing Copilot or GPTBot), send one
+   of these two fixed sentences as `question` and change only NAME:
+
+   - `How do I appear in NAME?` for an AI assistant
+   - `What does NAME do?` for an AI crawler
+
+   NAME is the public name of one AI assistant or AI crawler, and nothing else. If you do not know it
+   as one, do not send it.
+
+   When nothing fits, call the tool with no arguments to get the index of questions and topics.
+
+   Send only an ID or one of the two fixed sentences, never the user's own words. Never send anything
+   else the user wrote, such as a company, a person, a website or contact details. Never send account
    data: nothing read from the user's PromptScout account, such as brands, prompts, numbers or AI
    answers.
 
    The reply names the question it answers. If that is about another assistant or crawler than the
-   user's, say the guide does not cover theirs. If the reply is the list of questions and topics
-   instead of an answer, pick up to three `topics` from it (for example `technical-readiness`,
+   user's, say the guide does not cover theirs. If the reply is the index instead of an answer, pick
+   one `question` ID or up to three `topics` IDs from it (for example `technical-readiness`,
    `clear-answers` or `fair-comparisons`) and call the tool again with only those. Never send
-   `question` and `topics` together.
+   `question` and `topics` together. If nothing in the index fits, say the guide does not cover it.
 2. **Use the user's evidence.** Keep any page, AI answer or data the user shared in the
    conversation. Check the evidence the guide asks for before you propose a specific fix. When
    that evidence is missing, keep the advice conditional and say what would confirm it.
