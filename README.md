@@ -28,10 +28,12 @@ PromptScout account:
 Three work with your PromptScout account:
 
 - **checking-ai-visibility**: runs the free check when you have no brand or no result yet, after
-  you confirm. With results, it reads share of voice, competitor rankings and cited sources.
-  Answers name the AI engine, the date and the source link.
+  you confirm. With results, it reads your Visibility and how it changed, then share of voice,
+  competitor rankings and cited sources. It can also show what an AI engine answered to one of
+  your prompts. Answers name the AI engine, the date and the source link.
 - **acting-on-opportunities**: reads your current Opportunities and the steps for one, then marks
-  it done or dismisses it only after you confirm.
+  it done or dismisses it only after you confirm. It also reads your finished Opportunities, with
+  their results when your account includes them.
 - **drafting-content-briefs**: lists and reads your content briefs, and creates a new one only
   after you confirm.
 
@@ -49,6 +51,9 @@ The account skills connect to PromptScout's hosted MCP server at
 Any PromptScout account can connect, on any plan. Free has the free check, brands, prompts,
 engines and cited domains. Starter adds share of voice, rankings, cited threads and
 Opportunities. Growth and higher add more Opportunities and content briefs.
+
+Every account can also read its brand's Visibility and the AI answers to its prompts. On Free,
+Visibility is how many answers of the latest check mentioned, cited and recommended your brand.
 
 On a free account you can connect without a brand and ask Claude to run your free check.
 PromptScout MCP is in beta; if the sign-in does not work, [contact us](https://www.promptscout.app/contact?utm_source=claude-plugin&utm_medium=github-readme&utm_campaign=claude-plugin).
@@ -103,11 +108,13 @@ PromptScout's two MCP servers.
 
 - **Website check, no account**: PromptScout's server reads up to five public pages of the
   website you name, plus its robots.txt and sitemap, and keeps the result for seven days so
-  Claude can read it. The guide reads only PromptScout's own guide. Neither one reads or changes
-  any account.
-- **Reads**, with the access you grant when you sign in: the brands you granted, their setup status, share of voice, competitor rankings,
-  cited sources and threads, tracked AI engines and prompts, search performance, AI traffic to
-  your site, Opportunities with their steps and evidence, and content briefs.
+  Claude can read it. The guide reads only PromptScout's own guide. Claude may send
+  it your question in your own words; it is matched in memory and not stored. Neither one reads
+  or changes any account.
+- **Reads**, with the access you grant when you sign in: the brands you granted, their
+  setup status, Visibility and how it changed, AI answers to your prompts, share of voice,
+  competitor rankings, cited sources and threads, tracked AI engines and prompts, search
+  performance, AI traffic to your site, Opportunities with their steps, evidence and results, and content briefs.
 - **Writes**, with your PromptScout account. Claude can:
   - **Create** a brand, by running the free check; a prompt; a prompt group; new Opportunities;
     a content brief.
