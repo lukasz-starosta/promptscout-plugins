@@ -1,4 +1,5 @@
 [
+  {"images_commit": "322b7a44dd40a8e0a818d567a48f05ace23b7785"},
   {
     "path": "claude-code:/plugin/Discover",
     "live_url": "https://github.com/lukasz-starosta/promptscout-plugins",
