@@ -106,8 +106,8 @@ rewrite them. The website check and the guide use no AI model.
 
 The plugin stores nothing and brings no program. After your yes, Claude can change your website's
 files on a new branch, commit there and run your project's own check. The skills tell it never to
-push or publish, and to send PromptScout nothing from your files. Claude may open public pages, such
-as a forum's rules. It reaches PromptScout only through its two MCP servers.
+push or publish, and to send PromptScout nothing from your files. Claude may open public pages and
+forum rules. It reaches PromptScout only through its two MCP servers.
 
 - **Website check, no account**: PromptScout's server reads up to five public pages of the
   website you name, plus its robots.txt and sitemap, and keeps the result for seven days so

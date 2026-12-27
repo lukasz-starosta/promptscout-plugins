@@ -64,8 +64,8 @@ rewrite them. The website check and the guide use no AI model.
 
 The plugin stores nothing and brings no program. After your yes, Claude can change your website's
 files on a new branch, commit there and run your project's own check. The skills tell it never to
-push or publish, and to send PromptScout nothing from your files. Claude may open public pages, such
-as a forum's rules. The website check reads up to five public pages of the website you name, plus its
+push or publish, and to send PromptScout nothing from your files. Claude may open public pages and
+forum rules. The website check reads up to five public pages of the website you name, plus its
 robots.txt and sitemap, and changes nothing.
 The plugin tells Claude to send the guide only the name of a topic, or a fixed question with the
 name of an AI assistant or crawler, never your own words.
