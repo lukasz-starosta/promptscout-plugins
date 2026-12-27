@@ -1,0 +1,27 @@
+[
+  {"images_commit": "322b7a44dd40a8e0a818d567a48f05ace23b7785"},
+  {
+    "path": "claude-code:/plugin/Discover",
+    "live_url": "https://github.com/lukasz-starosta/promptscout-plugins",
+    "behind_login": false,
+    "screens": ["plugin-list"]
+  },
+  {
+    "path": "claude-code:/plugin/Discover/PromptScout",
+    "live_url": "https://github.com/lukasz-starosta/promptscout-plugins",
+    "behind_login": false,
+    "screens": ["plugin-details"]
+  },
+  {
+    "path": "/lukasz-starosta/promptscout-plugins",
+    "live_url": "https://github.com/lukasz-starosta/promptscout-plugins",
+    "behind_login": false,
+    "screens": ["readme-top"]
+  },
+  {
+    "path": "/lukasz-starosta/promptscout-plugins/tree/main/claude/promptscout",
+    "live_url": "https://github.com/lukasz-starosta/promptscout-plugins/tree/main/claude/promptscout",
+    "behind_login": false,
+    "screens": ["plugin-readme-top"]
+  }
+]

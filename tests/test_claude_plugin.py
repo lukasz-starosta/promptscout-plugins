@@ -26,10 +26,10 @@ AUDIT_SERVER = "promptscout-website-audit"
 AUDIT_URL = "https://check.promptscout.app/mcp"
 AUDIT_PREFIX = f"mcp__plugin_promptscout_{AUDIT_SERVER}__"
 
-# The plugin's directory listing text (task SL-1605): the free check first, account features second.
+# The plugin's directory listing text (task SL-2699): buyers without paid ads first, the free check last.
 LISTING_DESCRIPTION = (
-    "Free website check for AI search readiness, no account needed. With a PromptScout account, "
-    "check your brand's AI visibility, act on Opportunities and draft content briefs."
+    "Get buyers without paid ads: Claude reads where your buyers look, says what to post and where "
+    "this week, and drafts it for you to publish. Free website check, no account needed."
 )
 # The 0.2.0 listing text, which read as if every skill needed an account.
 OLD_DESCRIPTION = (
@@ -43,7 +43,7 @@ IMAGE_FONT_SUFFIXES = {
 }
 KEYWORDS = [
     "promptscout", "ai-visibility", "share-of-voice", "seo", "content-briefs", "geo",
-    "aeo", "website-audit",
+    "aeo", "website-audit", "marketing", "growth", "get-customers",
 ]
 
 # Tools of the public website audit MCP server (tools/list on check.promptscout.app, 2026-11-11).
@@ -67,10 +67,10 @@ OFFER_TEXT = (
 )
 # The engines PromptScout asks, named and ordered as on its website. Claude is not one of them.
 ENGINES = "ChatGPT, Gemini, Google AI Overviews, Perplexity and Bing Copilot"
-# The first sentence of both READMEs.
+# How both READMEs open (task SL-2699); the engines follow as the evidence.
 FIRST_SENTENCE = (
-    f"PromptScout shows how often {ENGINES} mention your brand, which pages they cite for your "
-    "competitors, and what to write and where to share it."
+    "PromptScout helps small companies get buyers without paid ads. It finds where your buyers look, "
+    "tells you what to post and where this week, and shows what changed after."
 )
 FREE_CHECK_TOOL = "promptscout_run_free_check"
 
@@ -276,12 +276,12 @@ class ManifestTests(unittest.TestCase):
         self.assertEqual(entry["source"], "./claude/promptscout")
         self.assertTrue((ROOT / entry["source"] / ".claude-plugin" / "plugin.json").is_file())
 
-    def test_listing_leads_with_the_free_website_check(self):
-        # The directory listing shows plugin.json's description: free check first, account second.
+    def test_listing_leads_with_buyers_without_ads(self):
+        # The directory listing shows plugin.json's description: buyers without ads first.
         plugin = json.loads(read(PLUGIN / ".claude-plugin" / "plugin.json"))
         self.assertEqual(plugin["description"], LISTING_DESCRIPTION)
         text = plugin["description"]
-        self.assertLess(text.index("no account needed"), text.index("With a PromptScout account"))
+        self.assertLess(text.index("Get buyers without paid ads"), text.index("no account needed"))
         self.assertFalse(FORBIDDEN_WORDS.findall(text), text)
 
     def test_marketplace_matches_plugin_manifest(self):
@@ -298,7 +298,7 @@ class ManifestTests(unittest.TestCase):
 
     def test_version_and_keywords(self):
         plugin = json.loads(read(PLUGIN / ".claude-plugin" / "plugin.json"))
-        self.assertEqual(plugin["version"], "0.2.10")
+        self.assertEqual(plugin["version"], "0.2.11")
         self.assertEqual(plugin["keywords"], KEYWORDS)
 
 
@@ -762,7 +762,8 @@ class PublishedTextTests(unittest.TestCase):
             self.assertEqual(text.count(FIRST_SENTENCE), 1, path)
             # Nothing but the heading comes before it.
             self.assertRegex(text, rf"^# [\w ]+ {re.escape(FIRST_SENTENCE)}", path)
-            self.assertIn("It does not ask Claude", text, path)
+            self.assertIn(f"it asks {ENGINES}", text, path)
+            self.assertNotIn("does not ask Claude", text, path)
         text = prose(skill_text("checking-ai-visibility"))
         self.assertIn(f"PromptScout asks {ENGINES}. It does not ask Claude", text)
         self.assertIn(f"how often {ENGINES.replace(' and ', ' or ')} mention the user's brand", text)

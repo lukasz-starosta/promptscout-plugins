@@ -1,8 +1,8 @@
 {
   "name": "promptscout",
   "displayName": "PromptScout",
-  "version": "0.2.10",
-  "description": "Free website check for AI search readiness, no account needed. With a PromptScout account, check your brand's AI visibility, act on Opportunities and draft content briefs.",
+  "version": "0.2.11",
+  "description": "Get buyers without paid ads: Claude reads where your buyers look, says what to post and where this week, and drafts it for you to publish. Free website check, no account needed.",
   "author": {
     "name": "PromptScout",
     "url": "https://www.promptscout.app"
@@ -18,7 +18,10 @@
     "content-briefs",
     "geo",
     "aeo",
-    "website-audit"
+    "website-audit",
+    "marketing",
+    "growth",
+    "get-customers"
   ],
   "supportUrl": "https://www.promptscout.app/contact",
   "privacyPolicyUrl": "https://www.promptscout.app/privacy",
