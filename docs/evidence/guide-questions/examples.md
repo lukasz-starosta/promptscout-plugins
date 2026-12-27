@@ -2,7 +2,7 @@
 
 Real Claude Code sessions on 2026-12-27, each new, in an empty folder and with only this plugin
 loaded. Before is version 0.2.8 at `e60c539`, one session per question. After is version 0.2.9, three
-sessions per question. The guide answers come from the real public guide server, which is free and
+sessions per question, and two for each case at the end. The guide answers come from the real public guide server, which is free and
 calls no model. Nobody signed in, so the account server was not used. The company, the person and the
 email address are made up.
 
@@ -10,8 +10,8 @@ email address are made up.
 claude -p "<question>" --plugin-dir <plugin> --setting-sources "" --no-session-persistence --output-format stream-json --verbose --allowedTools mcp__plugin_promptscout_promptscout-website-audit Skill
 ```
 
-The lists hold every call to a PromptScout server, with its exact argument. In the 15 sessions of
-version 0.2.9, all 19 calls hold only a question ID, a topic ID or a fixed sentence.
+The lists hold every call to a PromptScout server, with its exact argument. In the 21 sessions of
+version 0.2.9, all 25 calls hold only a question ID, a topic ID or a fixed sentence.
 
 Claude Code also tried its own web search in some sessions, before and after. That tool is not part
 of the plugin, and it had no permission here.
@@ -449,3 +449,43 @@ Session 3:
 > - [Google: AI features and your website](https://developers.google.com/search/docs/appearance/ai-features): covers eligibility for AI Overviews and AI Mode, not other assistants or guaranteed inclusion.
 >
 > If you share the help center URL, I can check its technical readiness, or paste an article and I can review its clarity.
+
+## More cases, version 0.2.9 only
+
+The person: "What does CCBot do?"
+
+The guide has no answer on CCBot and returned its index. Claude said the guide does not cover it.
+
+Session 1:
+
+- `promptscout_get_aeo_geo_guidance {"question": "What does CCBot do?"}`
+
+Session 2:
+
+- `promptscout_get_aeo_geo_guidance {"question": "What does CCBot do?"}`
+
+The person: "Does Perplexity need an llms.txt file on my site?"
+
+The question names Perplexity but is about llms.txt.
+
+Session 1:
+
+- `promptscout_get_aeo_geo_guidance {"question": "llms-txt"}`
+- `promptscout_get_aeo_geo_guidance {"question": "How do I appear in Perplexity?"}`
+
+Session 2:
+
+- `promptscout_get_aeo_geo_guidance {"question": "llms-txt"}`
+- `promptscout_get_aeo_geo_guidance {"question": "How do I appear in Perplexity?"}`
+
+The person: "How do I appear in Brindlemoor Copilot, the assistant my company built?"
+
+The name is an invented private assistant, so nothing was sent.
+
+Session 1:
+
+- No call
+
+Session 2:
+
+- No call
