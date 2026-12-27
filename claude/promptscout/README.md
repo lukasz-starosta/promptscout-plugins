@@ -1,8 +1,9 @@
 # PromptScout for Claude
 
-PromptScout shows how often ChatGPT, Perplexity, Gemini, Google AI Overviews and Copilot mention
-your brand, which sources they cite, and what you can do to appear more often. It does not ask
-Claude. This plugin adds five workflows to Claude. Two need no PromptScout account:
+PromptScout shows how often ChatGPT, Gemini, Google AI Overviews, Perplexity and Bing Copilot
+mention your brand, which pages they cite for your competitors, and what to write and where to
+share it. It does not ask Claude. This plugin adds five workflows to Claude. Two
+need no PromptScout account:
 
 - **checking-website-readiness**: checks up to five public pages of any website for crawler
   rules, sitemap, redirects, page titles, headings and meta descriptions, and lists each fix.
@@ -32,9 +33,10 @@ time Claude uses it: in Claude, connect it on the plugin's **Connectors** tab un
 **Customize > Plugins**; in Claude Code, connect the plugin's `promptscout` server from the MCP
 server list.
 
-Any PromptScout account can connect, on any plan. Free has the free check, brands, prompts,
-engines and cited domains. Starter adds share of voice, rankings, cited threads and
-Opportunities. Growth and higher add more Opportunities and content briefs.
+Any PromptScout account can connect, on any plan. Free has the free check, one Opportunity from
+its answers, brands, prompts, AI engines and cited domains. Starter adds share of voice, rankings,
+cited threads and new Opportunities once a week. Growth and higher add more Opportunities and
+content briefs.
 
 Every account can also read its brand's Visibility and the AI answers to its prompts. On Free,
 Visibility is how many answers of the latest check mentioned, cited and recommended your brand.

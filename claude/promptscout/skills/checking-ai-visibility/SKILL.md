@@ -1,12 +1,12 @@
 ---
 name: checking-ai-visibility
-description: Check how visible a brand is in AI answers with PromptScout. Use for questions like "How visible is my brand in AI answers?", "Did my visibility change?" or "What did ChatGPT say about us?", how often ChatGPT, Perplexity, Gemini, Google AI Overviews or Copilot mention the user's brand, a first free check of a brand, how it compares with competitors, its share of voice, or which sources and threads AI answers cite. Load it before answering even when the PromptScout server is not connected or needs sign-in, because it gives the exact sign-in steps.
+description: Check how visible a brand is in AI answers with PromptScout. Use for questions like "How visible is my brand in AI answers?", "Did my visibility change?" or "What did ChatGPT say about us?", how often ChatGPT, Gemini, Google AI Overviews, Perplexity or Bing Copilot mention the user's brand, a first free check of a brand, how it compares with competitors, its share of voice, or which sources and threads AI answers cite. Load it before answering even when the PromptScout server is not connected or needs sign-in, because it gives the exact sign-in steps.
 ---
 
 # Checking AI visibility
 
-PromptScout asks ChatGPT, Perplexity, Gemini, Google AI Overviews and Copilot. It does not ask
-Claude. An account can track fewer engines, so name only the engines the tools return.
+PromptScout asks ChatGPT, Gemini, Google AI Overviews, Perplexity and Bing Copilot. It does not
+ask Claude. An account can track fewer engines, so name only the engines the tools return.
 
 This skill reads data freely. It changes the user's PromptScout account in only one way, the free
 check, which adds a brand. That needs the user's explicit confirmation first, as described under
@@ -110,6 +110,12 @@ every time:
   later.
 - Show each engine's result as the tool returned it, with the link to the answer. Say that this is
   one prompt, not a share of voice.
+- If the result holds `freeOpportunity`, show that Opportunity after the engines' results: its
+  title, steps, why, page and AI engine as returned. Leave out what is empty and never guess it. If
+  its `basis` is `general`, say that it does not come from an AI answer. Then, as the
+  suggested next step, offer to help with the work, such as drafting the content in the
+  conversation. After that, say once what the tool said about more Opportunities. It has no ID, so
+  never open it, mark it done or dismiss it with the tools.
 - To show a check that has already finished, call the tool again for the same website. Do this
   without a new question only when the setup status or this conversation shows that the check has
   finished.

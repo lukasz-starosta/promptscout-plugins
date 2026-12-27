@@ -1,6 +1,6 @@
 ---
 name: aeo-geo-evidence-guide
-description: Answer questions about appearing in AI answers (AEO, GEO and SEO) with PromptScout's sourced guide. Use for questions like how to get cited by ChatGPT search or Google AI Overviews, why AI answers mention competitors but not the user's brand, how to appear in Perplexity, Claude or Copilot, what a named AI crawler such as GPTBot does, AI crawlers and training controls, llms.txt, schema markup, FAQs, comparison pages, reviews and mentions, or how to measure AI visibility. Needs no PromptScout account and no sign-in.
+description: Answer questions about appearing in AI answers (AEO, GEO and SEO) with PromptScout's sourced guide. Use for questions like how to get cited by ChatGPT search or Google AI Overviews, why AI answers mention competitors but not the user's brand, how to appear in Perplexity, Claude or Bing Copilot, what a named AI crawler such as GPTBot does, AI crawlers and training controls, llms.txt, schema markup, FAQs, comparison pages, reviews and mentions, or how to measure AI visibility. Needs no PromptScout account and no sign-in.
 ---
 
 # AEO and GEO evidence guide
@@ -48,8 +48,8 @@ guide is not connected in this session, and that the user can check the plugin's
    | Updating a page or writing a new one | `update-existing-content` |
 
    When no ID fits, or the user names an assistant or a crawler (for example Perplexity, Claude,
-   Copilot or GPTBot), send their question as `question`, in their own words and in up to 1,000
-   characters. Leave out names, contact details and any other personal data. Never send account
+   Bing Copilot or GPTBot), send their question as `question`, in their own words and in up to
+   1,000 characters. Leave out names, contact details and any other personal data. Never send account
    data: nothing read from the user's PromptScout account, such as brands, prompts, numbers or AI
    answers.
 

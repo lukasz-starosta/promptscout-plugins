@@ -43,10 +43,17 @@ list. Do not continue until the tools work.
 2. **Read the current Opportunities.** Call
    `mcp__plugin_promptscout_promptscout__promptscout_get_current_opportunities` and show them as
    a numbered list: title, what it targets (prompt, engine or source) and its status.
-   - If the tool says the account does not include Opportunities, say what the tool said, once,
-     and nothing more. Do not offer to create new ones.
-   - If there are none, say so. Offer to create new ones, which is the "Create new Opportunities"
-     write below. Do not create them without that confirmation.
+   - If the reply holds `freeOpportunity`, show that Opportunity first, even when the reply says
+     `locked`: its title, steps, why, page and AI engine as returned. Leave out what is empty and
+     never guess it. If its `basis` is `general`, say that it does not come from an AI answer. Then
+     offer to help with the work, as in step 4. Then say once what the tool said about more
+     Opportunities, and do not offer to create new ones. It has no ID, so never call the tools that
+     open an Opportunity, mark it done or dismiss it. If the user asks for one of these, say that
+     PromptScout cannot do it for this Opportunity.
+   - Otherwise, if the tool says the account does not include Opportunities, say
+     what the tool said, once, and nothing more. Do not offer to create new ones.
+   - Otherwise, if there are none, say so. Offer to create new ones, which is the "Create new
+     Opportunities" write below. Do not create them without that confirmation.
 3. **Open one Opportunity.** When the user picks one, call
    `mcp__plugin_promptscout_promptscout__promptscout_get_opportunity_execution_package` for the
    steps and `mcp__plugin_promptscout_promptscout__promptscout_get_opportunity_evidence_summary`
