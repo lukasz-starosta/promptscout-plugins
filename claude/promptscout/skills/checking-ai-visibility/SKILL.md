@@ -5,6 +5,9 @@ description: Check how visible a brand is in AI answers with PromptScout. Use fo
 
 # Checking AI visibility
 
+The goal is to help the user get buyers without ads. AI answers are one place where buyers look, and
+evidence for what to post or change and where.
+
 PromptScout asks ChatGPT, Gemini, Google AI Overviews, Perplexity and Bing Copilot. It does not
 ask Claude. An account can track fewer engines, so name only the engines the tools return.
 
