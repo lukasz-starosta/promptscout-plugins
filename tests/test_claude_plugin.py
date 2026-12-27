@@ -76,6 +76,8 @@ FREE_CHECK_URL = (
 ACCOUNT_TOOLS = {
     "promptscout_list_brands",
     "promptscout_get_brand_setup_status",
+    "promptscout_read_visibility",
+    "promptscout_read_answers",
     "promptscout_read_share_of_voice",
     "promptscout_read_competitor_rankings",
     "promptscout_read_sources",
@@ -266,7 +268,7 @@ class ManifestTests(unittest.TestCase):
 
     def test_version_and_keywords(self):
         plugin = json.loads(read(PLUGIN / ".claude-plugin" / "plugin.json"))
-        self.assertEqual(plugin["version"], "0.2.6")
+        self.assertEqual(plugin["version"], "0.2.7")
         self.assertEqual(plugin["keywords"], KEYWORDS)
 
 
@@ -421,6 +423,56 @@ class FreeCheckTests(unittest.TestCase):
     def test_no_skill_repeats_the_offer(self):
         for name in SKILL_NAMES:
             self.assertNotRegex(skill_text(name), r"(?i)discount|first month|paid|free trial|\$\d", name)
+
+
+class NewReadsTests(unittest.TestCase):
+    """The skills answer "how visible am I?", "did my work help?" and "what did the AI say?"."""
+
+    def steps(self, name):
+        return dict(sections(skill_text(name)))["## Steps"]
+
+    def test_visibility_is_read_before_share_of_voice(self):
+        steps = self.steps("checking-ai-visibility")
+        visibility = steps.index(f"`{TOOL_PREFIX}promptscout_read_visibility`")
+        for later in ("promptscout_read_share_of_voice", "promptscout_read_competitor_rankings"):
+            self.assertLess(visibility, steps.index(f"`{TOOL_PREFIX}{later}`"), later)
+        answer = prose(dict(sections(skill_text("checking-ai-visibility")))["## How to answer"])
+        self.assertTrue(answer.startswith("- Lead with Visibility"), answer[:60])
+
+    def test_every_visibility_state_is_handled(self):
+        steps = self.steps("checking-ai-visibility")
+        for state in ("ready", "one_run", "no_data", "not_enough_data", "unavailable"):
+            self.assertIn(f"- `{state}`: ", steps)
+        self.assertIn("Never show it as zero", skill_text("checking-ai-visibility"))
+
+    def test_answers_are_read_for_a_listed_prompt(self):
+        steps = self.steps("checking-ai-visibility")
+        self.assertLess(
+            steps.index(f"`{TOOL_PREFIX}promptscout_list_prompts`"),
+            steps.index(f"`{TOOL_PREFIX}promptscout_read_answers`"),
+        )
+        self.assertIn("`promptId`", steps)
+
+    def test_new_tools_are_listed_as_reads(self):
+        for tool in ("promptscout_read_visibility", "promptscout_read_answers"):
+            self.assertRegex(
+                skill_text("checking-ai-visibility"), rf"(?m)^\|.*`{TOOL_PREFIX}{tool}` \| No \|$")
+
+    def test_finished_opportunities_are_read_without_claiming_a_cause(self):
+        step = re.search(r'(?ms)^6\. \*\*Answer "Did my work help\?"\*\*.*', self.steps("acting-on-opportunities"))
+        self.assertIsNotNone(step)
+        text = prose(step.group(0))
+        self.assertIn(f"`{TOOL_PREFIX}promptscout_get_current_opportunities` with `status` `done`", text)
+        self.assertIn("A result is not proof of a cause", text)
+        self.assertIn("never say that the work caused it", text)
+
+    def test_guide_takes_the_persons_words_but_no_account_data(self):
+        text = prose(self.steps("aeo-geo-evidence-guide"))
+        self.assertNotIn("never the user's own words", text)
+        self.assertIn("When no ID fits, or the user names an assistant or a crawler", text)
+        self.assertIn("in their own words", text)
+        self.assertIn("any other personal data", text)
+        self.assertIn("Never send account data", text)
 
 
 class ReadmeWritesTests(unittest.TestCase):

@@ -1,6 +1,6 @@
 ---
 name: aeo-geo-evidence-guide
-description: Answer questions about appearing in AI answers (AEO, GEO and SEO) with PromptScout's sourced guide. Use for questions like how to get cited by ChatGPT search or Google AI Overviews, why AI answers mention competitors but not the user's brand, AI crawlers and training controls, llms.txt, schema markup, FAQs, comparison pages, reviews and mentions, or how to measure AI visibility. Needs no PromptScout account and no sign-in.
+description: Answer questions about appearing in AI answers (AEO, GEO and SEO) with PromptScout's sourced guide. Use for questions like how to get cited by ChatGPT search or Google AI Overviews, why AI answers mention competitors but not the user's brand, how to appear in Perplexity, Claude or Copilot, what a named AI crawler such as GPTBot does, AI crawlers and training controls, llms.txt, schema markup, FAQs, comparison pages, reviews and mentions, or how to measure AI visibility. Needs no PromptScout account and no sign-in.
 ---
 
 # AEO and GEO evidence guide
@@ -27,7 +27,8 @@ guide is not connected in this session, and that the user can check the plugin's
 
 1. **Pick the question.** Call
    `mcp__plugin_promptscout_promptscout-website-audit__promptscout_get_aeo_geo_guidance` with
-   the one `question` ID that matches what the user asked:
+   the one `question` ID that matches what the user asked. If the user names an AI assistant or an
+   AI crawler, skip the table and send their own question, as described below it:
 
    | The user asks | `question` |
    | :- | :- |
@@ -46,10 +47,17 @@ guide is not connected in this session, and that the user can check the plugin's
    | How long results take | `time-to-results` |
    | Updating a page or writing a new one | `update-existing-content` |
 
-   When no question fits, send up to three `topics` instead (for example `technical-readiness`,
-   `clear-answers` or `fair-comparisons`). Never send both. When you are unsure, call the tool
-   with no arguments to get the list of questions and topics, then pick from it. Send only these
-   IDs, never the user's own words.
+   When no ID fits, or the user names an assistant or a crawler (for example Perplexity, Claude,
+   Copilot or GPTBot), send their question as `question`, in their own words and in up to 1,000
+   characters. Leave out names, contact details and any other personal data. Never send account
+   data: nothing read from the user's PromptScout account, such as brands, prompts, numbers or AI
+   answers.
+
+   The reply names the question it answers. If that is about another assistant or crawler than the
+   user's, say the guide does not cover theirs. If the reply is the list of questions and topics
+   instead of an answer, pick up to three `topics` from it (for example `technical-readiness`,
+   `clear-answers` or `fair-comparisons`) and call the tool again with only those. Never send
+   `question` and `topics` together.
 2. **Use the user's evidence.** Keep any page, AI answer or data the user shared in the
    conversation. Check the evidence the guide asks for before you propose a specific fix. When
    that evidence is missing, keep the advice conditional and say what would confirm it.

@@ -1,6 +1,6 @@
 ---
 name: acting-on-opportunities
-description: Review and act on PromptScout Opportunities, the concrete actions that can raise a brand's visibility in AI answers. Use when the user asks what to do next to improve AI visibility, wants to see or explain an Opportunity, or wants to mark one as done or dismiss it.
+description: Review and act on PromptScout Opportunities, the concrete actions that can raise a brand's visibility in AI answers. Use when the user asks what to do next to improve AI visibility, wants to see or explain an Opportunity, asks "Did my work help?" or which finished Opportunities had a result, or wants to mark one as done or dismiss it.
 ---
 
 # Acting on Opportunities
@@ -21,7 +21,7 @@ connector, under the short name after `__` (for example `promptscout_list_brands
 | Step | Full tool name | Changes data |
 | :- | :- | :- |
 | List brands | `mcp__plugin_promptscout_promptscout__promptscout_list_brands` | No |
-| Current Opportunities | `mcp__plugin_promptscout_promptscout__promptscout_get_current_opportunities` | No |
+| Open or finished Opportunities | `mcp__plugin_promptscout_promptscout__promptscout_get_current_opportunities` | No |
 | What to do | `mcp__plugin_promptscout_promptscout__promptscout_get_opportunity_execution_package` | No |
 | Why it matters | `mcp__plugin_promptscout_promptscout__promptscout_get_opportunity_evidence_summary` | No |
 | Mark done | `mcp__plugin_promptscout_promptscout__promptscout_complete_opportunity` | Yes |
@@ -55,6 +55,17 @@ list. Do not continue until the tools work.
 4. **Help with the work.** Offer to draft the content or outreach the execution package
    describes, in the conversation. Drafting text here changes nothing in PromptScout.
 5. **Record the outcome** only through the writes below.
+6. **Answer "Did my work help?"** After step 1, call
+   `mcp__plugin_promptscout_promptscout__promptscout_get_current_opportunities` with `status`
+   `done`. This only reads the finished Opportunities.
+   - For each one, give its title and its result after 7 and 14 days, in the tool's words.
+   - If one is not measured yet, say when the tool says it will be.
+   - If the tool says the account does not include results, say what the tool said, once, and show
+     the finished Opportunities without results.
+   - If none are finished, say so. If a result is missing, say it is not known, never that nothing
+     changed.
+   - A result is not proof of a cause. Say what changed after the work, and never say that the work
+     caused it.
 
 ## Writes
 

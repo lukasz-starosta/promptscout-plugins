@@ -12,10 +12,12 @@ Claude. This plugin adds five workflows to Claude. Two need no PromptScout accou
 Three work with your PromptScout account:
 
 - **checking-ai-visibility**: runs the free check when you have no brand or no result yet, after
-  you confirm. With results, it reads share of voice, competitor rankings and cited sources.
-  Answers name the AI engine, the date and the source.
+  you confirm. With results, it reads your Visibility and how it changed, then share of voice,
+  competitor rankings and cited sources. It can also show what an AI engine answered to one of
+  your prompts. Answers name the AI engine, the date and the source.
 - **acting-on-opportunities**: reads your current Opportunities and the steps for one, then marks
-  it done or dismisses it only after you confirm.
+  it done or dismisses it only after you confirm. It also reads your finished Opportunities, with
+  their results when your account includes them.
 - **drafting-content-briefs**: lists and reads your content briefs, and creates a new one only
   after you confirm.
 
@@ -33,6 +35,9 @@ server list.
 Any PromptScout account can connect, on any plan. Free has the free check, brands, prompts,
 engines and cited domains. Starter adds share of voice, rankings, cited threads and
 Opportunities. Growth and higher add more Opportunities and content briefs.
+
+Every account can also read its brand's Visibility and the AI answers to its prompts. On Free,
+Visibility is how many answers of the latest check mentioned, cited and recommended your brand.
 
 On a free account you can connect without a brand and ask Claude to run your free check.
 PromptScout MCP is in beta; if the sign-in does not work, contact PromptScout support from its
@@ -53,9 +58,11 @@ rewrite them. The website check and the guide use no AI model.
 ## What it reads and writes
 
 The plugin stores nothing and runs nothing on your computer. The website check reads up to five
-public pages of the website you name, plus its robots.txt and sitemap, and changes nothing. With
-your account, it reads your brands, visibility data, Opportunities and content briefs through
-PromptScout's account server. Through the same server, Claude can:
+public pages of the website you name, plus its robots.txt and sitemap, and changes nothing.
+Claude may send the guide your question in your own words; it is matched in memory and not stored.
+With your account, the plugin reads your brands, visibility data, AI answers to your prompts,
+Opportunities with their results and content briefs through PromptScout's account
+server. Through the same server, Claude can:
 
 - **Create** a brand, by running the free check; a prompt; a prompt group; new Opportunities;
   a content brief.

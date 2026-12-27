@@ -1,6 +1,6 @@
 ---
 name: checking-ai-visibility
-description: Check how visible a brand is in AI answers with PromptScout. Use for questions like "How visible is my brand in AI answers?", how often ChatGPT, Perplexity, Gemini, Google AI Overviews or Copilot mention the user's brand, a first free check of a brand, how it compares with competitors, its share of voice, or which sources and threads AI answers cite. Load it before answering even when the PromptScout server is not connected or needs sign-in, because it gives the exact sign-in steps.
+description: Check how visible a brand is in AI answers with PromptScout. Use for questions like "How visible is my brand in AI answers?", "Did my visibility change?" or "What did ChatGPT say about us?", how often ChatGPT, Perplexity, Gemini, Google AI Overviews or Copilot mention the user's brand, a first free check of a brand, how it compares with competitors, its share of voice, or which sources and threads AI answers cite. Load it before answering even when the PromptScout server is not connected or needs sign-in, because it gives the exact sign-in steps.
 ---
 
 # Checking AI visibility
@@ -22,12 +22,14 @@ connector, under the short name after `__` (for example `promptscout_list_brands
 | :- | :- | :- |
 | List brands | `mcp__plugin_promptscout_promptscout__promptscout_list_brands` | No |
 | Check setup | `mcp__plugin_promptscout_promptscout__promptscout_get_brand_setup_status` | No |
+| Visibility and its change | `mcp__plugin_promptscout_promptscout__promptscout_read_visibility` | No |
 | Share of voice | `mcp__plugin_promptscout_promptscout__promptscout_read_share_of_voice` | No |
 | Competitor rankings | `mcp__plugin_promptscout_promptscout__promptscout_read_competitor_rankings` | No |
 | Cited sources | `mcp__plugin_promptscout_promptscout__promptscout_read_sources` | No |
 | Cited threads | `mcp__plugin_promptscout_promptscout__promptscout_read_cited_threads` | No |
 | AI engines tracked | `mcp__plugin_promptscout_promptscout__promptscout_read_ai_providers` | No |
 | Tracked prompts | `mcp__plugin_promptscout_promptscout__promptscout_list_prompts` | No |
+| What the AI engines answered | `mcp__plugin_promptscout_promptscout__promptscout_read_answers` | No |
 | Free check | `mcp__plugin_promptscout_promptscout__promptscout_run_free_check` | Yes |
 
 If the tools are missing or return an authentication error, tell the user to sign in to
@@ -51,19 +53,38 @@ list. Do not continue until the tools work.
    - No check has run yet: offer the free check for this brand and follow "Run the free check"
      below.
    - Anything else: tell the user which setup step is missing.
-3. **Read the core numbers** for that brand:
+3. **Read Visibility first**, on every account: call
+   `mcp__plugin_promptscout_promptscout__promptscout_read_visibility` for that brand. Its `state`
+   says what there is to report:
+   - `ready`: report the numbers and how they changed.
+   - `one_run`: report the numbers, and say there is no earlier run to compare with yet.
+   - `no_data`: follow step 2.
+   - `not_enough_data`: say there is not enough data yet, and give the reason the tool returned.
+   - `unavailable`: say Visibility could not be read now, and offer to try again later.
+
+   Then call `mcp__plugin_promptscout_promptscout__promptscout_read_sources` for the sources AI
+   answers cite. If the free check has already finished, show its result too, as described under
+   "Run the free check".
+4. **Read who is ahead second**, when the user asks who is ahead of them, how they compare or for
+   their share of voice:
    - `mcp__plugin_promptscout_promptscout__promptscout_read_share_of_voice`
    - `mcp__plugin_promptscout_promptscout__promptscout_read_competitor_rankings`
-   - `mcp__plugin_promptscout_promptscout__promptscout_read_sources`
 
    If a tool says the account does not include its data, say what the tool said, once, and answer
-   from the reads that do work. If the free check has already finished, show its result too, as
-   described under "Run the free check".
-4. **Go deeper only when asked or when it explains a number:**
+   from the reads that do work.
+5. **Show what the AI said** when the user asks for it. If that is all they ask, come here straight
+   from step 1 and lead with the answer itself:
+   - Call `mcp__plugin_promptscout_promptscout__promptscout_list_prompts` and pick the prompt the
+     user means. If it is not clear which one, show the prompts and ask.
+   - Call `mcp__plugin_promptscout_promptscout__promptscout_read_answers` with that prompt's
+     `promptId`, and with `engine` when the user names one. Use `page` for further answers.
+   - If no answer comes back, say so. Never write what an engine might have said.
+6. **Go deeper only when asked or when it explains a number:**
    `mcp__plugin_promptscout_promptscout__promptscout_read_ai_providers` for which engines are
    tracked, `mcp__plugin_promptscout_promptscout__promptscout_list_prompts` for which prompts
-   are tracked, and `mcp__plugin_promptscout_promptscout__promptscout_read_cited_threads` for
-   the discussion threads AI answers cite.
+   are tracked, their kind and their results over the latest five runs, and
+   `mcp__plugin_promptscout_promptscout__promptscout_read_cited_threads` for the discussion
+   threads AI answers cite.
 
 ## Write
 
@@ -96,13 +117,20 @@ every time:
 
 ## How to answer
 
-- When share of voice is available, lead with it: the brand's share of voice and its rank among
-  competitors, with the period it covers. Otherwise lead with the free check's result.
+- Lead with Visibility: the share of answers that mention the brand over the latest five runs, its
+  average position, and how each changed from one run earlier. When the tool returns counts
+  instead, lead with them: how many answers of the latest check mentioned, cited and recommended
+  the brand, and the change since the first check. If there is no Visibility to show, lead with the
+  free check's result.
+- When a number or a change is missing, give the reason the tool returned. Never show it as zero.
+- A change is not proof of a cause. Never say what caused it.
+- After Visibility, give the brand's share of voice and its rank among competitors when you read
+  them, with the period they cover.
 - Every claim about what an AI engine said names the **engine**, the **date** of the check, and
   the **source** it cited, exactly as the tool returned them. Quote the answer text when the
-  tool returns it. Never invent or guess an engine, date or source; if the tool did not return one,
+  tool returns it, and say whether that answer mentioned, recommended or cited the brand. Never invent or guess an engine, date or source; if the tool did not return one,
   say it is not available.
-- Show competitors in a short table: brand, share of voice, rank, change since the previous
+- When you read the competitors, show them in a short table: brand, share of voice, rank, change since the previous
   period when the tool returns it.
 - List the most cited sources as the tool returned them, and say whether each one mentions the user's
   brand when the data shows it.
