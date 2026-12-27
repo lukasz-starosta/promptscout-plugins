@@ -1,29 +1,31 @@
 # PromptScout for Claude
 
-PromptScout shows how often ChatGPT, Gemini, Google AI Overviews, Perplexity and Bing Copilot
-mention your brand, which pages they cite for your competitors, and what to write and where to
-share it. It does not ask Claude. The goal is to help small companies get buyers without paid ads:
-the skills say what to post or change, where, and why there. This plugin adds six workflows to
-Claude. Two need no PromptScout account:
+PromptScout helps small companies get buyers without paid ads. It finds where your buyers look,
+tells you what to post and where this week, and shows what changed after. Its evidence is AI
+answers: it asks ChatGPT, Gemini, Google AI Overviews, Perplexity and Bing Copilot, and shows how
+often they mention your brand and which pages they cite for your competitors.
 
-- **checking-website-readiness**: checks up to five public pages of any website for crawler
-  rules, sitemap, redirects, page titles, headings and meta descriptions, and lists each fix.
-- **aeo-geo-evidence-guide**: answers questions about appearing in AI answers, such as llms.txt
-  or schema markup, from PromptScout's guide with public sources.
+The skills say what to post or change, where, and why there. This plugin adds six workflows to
+Claude. Four work with your PromptScout account:
 
-Four work with your PromptScout account:
-
-- **checking-ai-visibility**: runs the free check when you have no brand or no result yet, after
-  you confirm. With results, it reads your Visibility and how it changed, then share of voice,
-  competitor rankings and cited sources. It can also show what an AI engine answered to one of
-  your prompts. Answers name the AI engine, the date and the source.
 - **acting-on-opportunities**: reads your Opportunities and does one with you. It writes the post,
   reply, listing or request for you to send, or changes your website's code on a new Git branch for
   you to review. It marks one done or dismisses it only after you confirm.
 - **reviewing-each-week**: reads what changed and what finished work brought, then names one thing to
   do, where and why. You can schedule it in Claude.
+- **checking-ai-visibility**: runs the free check when you have no brand or no result yet, after
+  you confirm. With results, it reads your Visibility and how it changed, then share of voice,
+  competitor rankings and cited sources. It can also show what an AI engine answered to one of
+  your prompts. Answers name the AI engine, the date and the source.
 - **drafting-content-briefs**: lists and reads your content briefs, and creates a new one only
   after you confirm.
+
+Two need no PromptScout account:
+
+- **checking-website-readiness**: checks up to five public pages of any website for crawler
+  rules, sitemap, redirects, page titles, headings and meta descriptions, and lists each fix.
+- **aeo-geo-evidence-guide**: answers questions about appearing in AI answers, such as llms.txt
+  or schema markup, from PromptScout's guide with public sources.
 
 ## Setup
 

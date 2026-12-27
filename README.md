@@ -1,8 +1,10 @@
 # SEO skills for Claude that help your agent get you buyers without ads
 
-PromptScout shows how often ChatGPT, Gemini, Google AI Overviews, Perplexity and Bing Copilot
-mention your brand, which pages they cite for your competitors, and what to write and where to
-share it. It does not ask Claude. PromptScout helps small companies get buyers without paid ads.
+PromptScout helps small companies get buyers without paid ads. It finds where your buyers look,
+tells you what to post and where this week, and shows what changed after. Its evidence is AI
+answers: it asks ChatGPT, Gemini, Google AI Overviews, Perplexity and Bing Copilot, and shows how
+often they mention your brand and which pages they cite for your competitors.
+
 Its SEO, AEO and GEO skills for Claude say what to post or change, where, and why there. The free
 website check needs no account. This repository holds one folder per plugin target:
 
@@ -15,27 +17,27 @@ The repository root is also a Claude plugin marketplace named `promptscout`
 
 ## The Claude plugin
 
-The `promptscout` plugin adds six workflows (skills) to Claude. Two work without a PromptScout
+The `promptscout` plugin adds six workflows (skills) to Claude. Four work with your PromptScout
 account:
+
+- **acting-on-opportunities**: reads your Opportunities and does one with you. It writes the post,
+  reply, listing or request for you to send, or changes your website's code on a new Git branch for
+  you to review. It marks one done or dismisses it only after you confirm.
+- **reviewing-each-week**: reads what changed and what finished work brought, then names one thing to
+  do, where and why. You can schedule it in Claude.
+- **checking-ai-visibility**: runs the free check when you have no brand or no result yet, after
+  you confirm. With results, it reads your Visibility and how it changed, share of voice,
+  competitor rankings, cited sources and what an AI engine answered, with date and source.
+- **drafting-content-briefs**: lists and reads your content briefs, and creates a new one only
+  after you confirm.
+
+Two work without a PromptScout account:
 
 - **checking-website-readiness**: checks up to five public pages of any website you name for
   crawler rules, sitemap, redirects, page titles, headings and meta descriptions. It lists each
   problem with its place, fix and reason.
 - **aeo-geo-evidence-guide**: answers questions such as "How can my website appear in ChatGPT
   search?" or "Do I need llms.txt?" from PromptScout's guide, with steps and public sources.
-
-Four work with your PromptScout account:
-
-- **checking-ai-visibility**: runs the free check when you have no brand or no result yet, after
-  you confirm. With results, it reads your Visibility and how it changed, share of voice,
-  competitor rankings, cited sources and what an AI engine answered, with date and source.
-- **acting-on-opportunities**: reads your Opportunities and does one with you. It writes the post,
-  reply, listing or request for you to send, or changes your website's code on a new Git branch for
-  you to review. It marks one done or dismisses it only after you confirm.
-- **reviewing-each-week**: reads what changed and what finished work brought, then names one thing to
-  do, where and why. You can schedule it in Claude.
-- **drafting-content-briefs**: lists and reads your content briefs, and creates a new one only
-  after you confirm.
 
 ### Without a PromptScout account
 
