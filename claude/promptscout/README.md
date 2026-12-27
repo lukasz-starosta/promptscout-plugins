@@ -3,8 +3,8 @@
 PromptScout shows how often ChatGPT, Gemini, Google AI Overviews, Perplexity and Bing Copilot
 mention your brand, which pages they cite for your competitors, and what to write and where to
 share it. It does not ask Claude. The goal is to help small companies get buyers without paid ads:
-the skills say what to post or change, where, and why there. This plugin adds six workflows to Claude. Two
-need no PromptScout account:
+the skills say what to post or change, where, and why there. This plugin adds six workflows to
+Claude. Two need no PromptScout account:
 
 - **checking-website-readiness**: checks up to five public pages of any website for crawler
   rules, sitemap, redirects, page titles, headings and meta descriptions, and lists each fix.
@@ -62,10 +62,11 @@ rewrite them. The website check and the guide use no AI model.
 
 ## What it reads and writes
 
-The plugin stores nothing and brings no program of its own. After your yes, Claude can change your
-website's files on a new branch, commit there and run your project's own check. The skills tell it
-never to push or publish, and to send PromptScout nothing from your files. The website check reads up to five
-public pages of the website you name, plus its robots.txt and sitemap, and changes nothing.
+The plugin stores nothing and brings no program. After your yes, Claude can change your website's
+files on a new branch, commit there and run your project's own check. The skills tell it never to
+push or publish, and to send PromptScout nothing from your files. Claude may open public pages, such
+as a forum's rules. The website check reads up to five public pages of the website you name, plus its
+robots.txt and sitemap, and changes nothing.
 The plugin tells Claude to send the guide only the name of a topic, or a fixed question with the
 name of an AI assistant or crawler, never your own words.
 With your account, the plugin reads your brands, visibility data, AI answers to your prompts,

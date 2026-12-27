@@ -28,7 +28,7 @@ Four work with your PromptScout account:
 
 - **checking-ai-visibility**: runs the free check when you have no brand or no result yet, after
   you confirm. With results, it reads your Visibility and how it changed, share of voice,
-  competitor rankings, cited sources and what an AI engine answered, with its date and source link.
+  competitor rankings, cited sources and what an AI engine answered, with date and source.
 - **acting-on-opportunities**: reads your Opportunities and does one with you. It writes the post,
   reply, listing or request for you to send, or changes your website's code on a new Git branch for
   you to review. It marks one done or dismisses it only after you confirm.
@@ -74,8 +74,8 @@ On Claude Code 2.1.275 or later, one line does both:
 /plugin install promptscout --marketplace lukasz-starosta/promptscout-plugins
 ```
 
-Then run `/reload-plugins` (or restart Claude Code). The website check works right
-away: run `/promptscout:checking-website-readiness example.com`.
+Then run `/reload-plugins` (or restart Claude Code). The website check works right away:
+run `/promptscout:checking-website-readiness example.com`.
 To use your PromptScout account, run `/mcp`, select `plugin:promptscout:promptscout` and sign in
 to PromptScout in the browser window that opens. Then ask "How visible is my brand in AI answers?"
 or, in your website's folder, "Do the first Opportunity".
@@ -104,10 +104,10 @@ rewrite them. The website check and the guide use no AI model.
 
 ## What the plugin reads and writes
 
-The plugin stores nothing and brings no program of its own. After your yes, Claude can change your
-website's files on a new branch, commit there and run your project's own check. The skills tell it
-never to push or publish, and to send PromptScout nothing from your files. Everything else goes
-through PromptScout's two MCP servers.
+The plugin stores nothing and brings no program. After your yes, Claude can change your website's
+files on a new branch, commit there and run your project's own check. The skills tell it never to
+push or publish, and to send PromptScout nothing from your files. Claude may open public pages, such
+as a forum's rules. It reaches PromptScout only through its two MCP servers.
 
 - **Website check, no account**: PromptScout's server reads up to five public pages of the
   website you name, plus its robots.txt and sitemap, and keeps the result for seven days so
