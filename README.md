@@ -109,9 +109,10 @@ PromptScout's two MCP servers.
 
 - **Website check, no account**: PromptScout's server reads up to five public pages of the
   website you name, plus its robots.txt and sitemap, and keeps the result for seven days so
-  Claude can read it. The guide reads only PromptScout's own guide. Claude may send
-  it your question in your own words; it is matched in memory and not stored. Neither one reads
-  or changes any account.
+  Claude can read it. The guide reads only PromptScout's own guide. The
+  plugin tells Claude to send the guide only the name of a topic, or a fixed question with the
+  name of an AI assistant or crawler, never your own words. Neither one reads or changes any
+  account.
 - **Reads**, with the access you grant when you sign in: the brands you granted, their
   setup status, Visibility and how it changed, AI answers to your prompts, share of voice,
   competitor rankings, cited sources and threads, tracked AI engines and prompts, search

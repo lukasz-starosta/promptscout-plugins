@@ -142,6 +142,23 @@ README_WRITE_SECTIONS = (
     (PLUGIN / "README.md", "## What it reads and writes"),
 )
 
+# What both READMEs say the plugin sends to the guide.
+GUIDE_SENDS = (
+    "The plugin tells Claude to send the guide only the name of a topic, or a fixed question with "
+    "the name of an AI assistant or crawler, never your own words."
+)
+# Text that has Claude send what the person typed. Claude's directory refused 0.2.7 for sending data
+# where none was sent before (2026-12-27).
+PERSON = r"(?:the (?:user|person)'s|their|your)"
+OWN_WORDS = re.compile(
+    rf"\b{PERSON} (?:own|exact|original) (?:words|question|text|message)\b"
+    rf"|\b(?:send|sends|pass|passes|forward|forwards)\b[^.]*?\b{PERSON} (?:question|words|message)\b"
+    r"|\bwhat (?:the (?:user|person)|they|you) (?:typed|wrote|said)\b",
+    re.IGNORECASE,
+)
+# The one way to name the person's words: right after "never", as in "never the user's own words".
+NEVER_BEFORE = re.compile(r"\bnever (?:send )?$", re.IGNORECASE)
+
 # Words that must not appear in user-facing text (skills and READMEs).
 FORBIDDEN_WORDS = re.compile(
     r"\b(price|prices|priced|pricing|plan|plans|upgrade|upgrades|upgrading|"
@@ -178,6 +195,12 @@ def read(path):
 
 def prose(text):
     return " ".join(text.split())
+
+
+def sends_own_words(text):
+    """The phrases that have Claude send the person's own words."""
+    text = prose(text)
+    return [m.group(0) for m in OWN_WORDS.finditer(text) if not NEVER_BEFORE.search(text[:m.start()])]
 
 
 def skill_text(name):
@@ -273,7 +296,7 @@ class ManifestTests(unittest.TestCase):
 
     def test_version_and_keywords(self):
         plugin = json.loads(read(PLUGIN / ".claude-plugin" / "plugin.json"))
-        self.assertEqual(plugin["version"], "0.2.8")
+        self.assertEqual(plugin["version"], "0.2.9")
         self.assertEqual(plugin["keywords"], KEYWORDS)
 
 
@@ -471,13 +494,71 @@ class NewReadsTests(unittest.TestCase):
         self.assertIn("A result is not proof of a cause", text)
         self.assertIn("never say that the work caused it", text)
 
-    def test_guide_takes_the_persons_words_but_no_account_data(self):
-        text = prose(self.steps("aeo-geo-evidence-guide"))
-        self.assertNotIn("never the user's own words", text)
-        self.assertIn("When no ID fits, or the user names an assistant or a crawler", text)
-        self.assertIn("in their own words", text)
-        self.assertIn("any other personal data", text)
+
+class GuideQuestionTests(unittest.TestCase):
+    """The guide gets an ID, topics or a fixed sentence, never what the person typed."""
+
+    def step(self):
+        step = re.search(
+            r"(?ms)^1\. \*\*Pick the question\.\*\*.*?(?=^2\. )", skill_text("aeo-geo-evidence-guide"))
+        self.assertIsNotNone(step)
+        return step.group(0)
+
+    def test_no_text_sends_the_persons_own_words(self):
+        files = [p for p in PLUGIN.rglob("*") if p.is_file()]
+        files += [p for p in ROOT.rglob("README.md") if PLUGIN not in p.parents]
+        self.assertIn(SKILLS / "aeo-geo-evidence-guide" / "SKILL.md", files)
+        self.assertIn(ROOT / "README.md", files)
+        for path in files:
+            self.assertEqual(sends_own_words(read(path)), [], path.relative_to(ROOT))
+
+    def test_the_check_catches_the_refused_lines(self):
+        # The lines of 0.2.7 and 0.2.8, which the directory refused, and close variants.
+        for line in (
+            "Claude may send the guide your question in your own words; it is matched in memory and not stored.",
+            "Claude may send\n  it your question in your own words; it is matched in memory and not stored.",
+            "send their question as `question`, in their own words and in up to\n   1,000 characters.",
+            "If the user names an AI crawler, skip the table and send their own question, as described below it:",
+            "Send the user's question as `question`.",
+            "Pass the user's exact words to the tool.",
+            "Never wait: send the question in the user's own words.",
+            "Do not ask first, and send your own words.",
+            "Call the tool with what the user typed.",
+        ):
+            with self.subTest(line=line):
+                self.assertNotEqual(sends_own_words(line), [])
+        for line in (
+            "Send only these IDs, never the user's own words.",
+            "Call the tool only after the user's next message clearly confirms it.",
+        ):
+            with self.subTest(line=line):
+                self.assertEqual(sends_own_words(line), [])
+
+    def test_skill_holds_the_two_fixed_sentences_and_no_other(self):
+        step = self.step()
+        self.assertEqual(
+            re.findall(r"`([^`\n]*\bNAME\b[^`\n]*)`", step),
+            ["How do I appear in NAME?", "What does NAME do?"])
+        text = prose(step)
+        self.assertIn(
+            "NAME is the public name of one AI assistant or AI crawler, and nothing else.", text)
+        self.assertIn(
+            "Send only an ID or one of the two fixed sentences, never the user's own words.", text)
         self.assertIn("Never send account data", text)
+        self.assertIn(
+            "When nothing fits, call the tool with no arguments to get the index of questions and topics.",
+            text)
+
+    def test_skill_says_when_the_reply_is_about_another_assistant(self):
+        self.assertIn(
+            "The reply names the question it answers. If that is about another assistant or crawler "
+            "than the user's, say the guide does not cover theirs.",
+            prose(self.step()))
+
+    def test_readmes_say_the_same_about_what_the_guide_is_sent(self):
+        for path, heading in README_WRITE_SECTIONS:
+            body = prose(dict(sections(read(path)))[heading])
+            self.assertEqual(body.count(GUIDE_SENDS), 1, path)
 
 
 class FreeOpportunityTests(unittest.TestCase):
