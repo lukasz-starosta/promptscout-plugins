@@ -5,6 +5,8 @@ description: Read and create PromptScout content briefs, the outlines for pages 
 
 # Drafting content briefs
 
+The goal is to help the user get buyers without ads, with a page that answers what buyers ask.
+
 A content brief is an outline PromptScout prepares for a page or article that should help a
 brand appear in AI answers for a given prompt or topic.
 

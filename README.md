@@ -1,9 +1,10 @@
-# PromptScout plugins
+# SEO skills for Claude that help your agent get you buyers without ads
 
 PromptScout shows how often ChatGPT, Gemini, Google AI Overviews, Perplexity and Bing Copilot
 mention your brand, which pages they cite for your competitors, and what to write and where to
-share it. It does not ask Claude. This repository holds PromptScout's plugins for AI
-assistants, one folder per plugin target:
+share it. It does not ask Claude. PromptScout helps small companies get buyers without paid ads.
+Its SEO, AEO and GEO skills for Claude say what to post or change, where, and why there. The free
+website check needs no account. This repository holds one folder per plugin target:
 
 | Folder | Target | Status |
 | :- | :- | :- |
@@ -14,35 +15,34 @@ The repository root is also a Claude plugin marketplace named `promptscout`
 
 ## The Claude plugin
 
-The `promptscout` plugin adds five ready-made workflows (skills) to Claude. Two work without a
-PromptScout account:
+The `promptscout` plugin adds six workflows (skills) to Claude. Two work without a PromptScout
+account:
 
 - **checking-website-readiness**: checks up to five public pages of any website you name for
-  what AI assistants and search engines need: crawler rules, sitemap, redirects, page titles,
-  headings and meta descriptions. It lists each problem with where it is, the fix and why it
-  matters, plus the date of the check.
+  crawler rules, sitemap, redirects, page titles, headings and meta descriptions. It lists each
+  problem with its place, fix and reason.
 - **aeo-geo-evidence-guide**: answers questions such as "How can my website appear in ChatGPT
-  search?" or "Do I need llms.txt?" from PromptScout's guide, with steps, a way to check the
-  result and public sources.
+  search?" or "Do I need llms.txt?" from PromptScout's guide, with steps and public sources.
 
-Three work with your PromptScout account:
+Four work with your PromptScout account:
 
 - **checking-ai-visibility**: runs the free check when you have no brand or no result yet, after
-  you confirm. With results, it reads your Visibility and how it changed, then share of voice,
-  competitor rankings and cited sources. It can also show what an AI engine answered to one of
-  your prompts. Answers name the AI engine, the date and the source link.
-- **acting-on-opportunities**: reads your current Opportunities and the steps for one, then marks
-  it done or dismisses it only after you confirm. It also reads your finished Opportunities, with
-  their results when your account includes them.
+  you confirm. With results, it reads your Visibility and how it changed, share of voice,
+  competitor rankings, cited sources and what an AI engine answered, with date and source.
+- **acting-on-opportunities**: reads your Opportunities and does one with you. It writes the post,
+  reply, listing or request for you to send, or changes your website's code on a new Git branch for
+  you to review. It marks one done or dismisses it only after you confirm.
+- **reviewing-each-week**: reads what changed and what finished work brought, then names one thing to
+  do, where and why. You can schedule it in Claude.
 - **drafting-content-briefs**: lists and reads your content briefs, and creates a new one only
   after you confirm.
 
 ### Without a PromptScout account
 
 The website check and the guide use PromptScout's public website audit server at
-`https://check.promptscout.app/mcp`. It needs no account, no sign-in and no payment. Run, for
-example, `/promptscout:checking-website-readiness example.com`. The check covers technical setup
-only: it does not measure whether AI assistants cite or recommend your website.
+`https://check.promptscout.app/mcp`. It needs no account, no sign-in and no payment. The check
+covers technical setup only: it does not measure whether AI assistants cite or recommend your
+website.
 
 ### With a PromptScout account
 
@@ -61,7 +61,7 @@ PromptScout MCP is in beta; if the sign-in does not work, [contact us](https://w
 
 ### Install in Claude Code
 
-Run these in a Claude Code session:
+Run in Claude Code:
 
 ```text
 /plugin marketplace add lukasz-starosta/promptscout-plugins
@@ -74,11 +74,11 @@ On Claude Code 2.1.275 or later, one line does both:
 /plugin install promptscout --marketplace lukasz-starosta/promptscout-plugins
 ```
 
-Then run `/reload-plugins` (or restart Claude Code). The website check works right away: ask
-"Is example.com ready for AI search?" or run `/promptscout:checking-website-readiness example.com`.
+Then run `/reload-plugins` (or restart Claude Code). The website check works right away:
+run `/promptscout:checking-website-readiness example.com`.
 To use your PromptScout account, run `/mcp`, select `plugin:promptscout:promptscout` and sign in
-to PromptScout in the browser window that opens. Then ask, for example, "How visible is my brand
-in AI answers?" or run `/promptscout:checking-ai-visibility`.
+to PromptScout in the browser window that opens. Then ask "How visible is my brand in AI answers?"
+or, in your website's folder, "Do the first Opportunity".
 
 ### Install on claude.ai or in the Claude desktop app
 
@@ -86,7 +86,7 @@ in AI answers?" or run `/promptscout:checking-ai-visibility`.
 2. Select **Add > Add marketplace** and enter `lukasz-starosta/promptscout-plugins`.
 3. Add the **PromptScout** plugin.
 4. To use your PromptScout account, open the plugin's **Connectors** tab, connect PromptScout
-   and sign in. The website check and the guide need no sign-in.
+   and sign in.
 
 The plugin is then on your account in chat, Cowork and Claude Code.
 
@@ -104,8 +104,10 @@ rewrite them. The website check and the guide use no AI model.
 
 ## What the plugin reads and writes
 
-The plugin itself stores nothing and runs nothing on your computer. Everything goes through
-PromptScout's two MCP servers.
+The plugin stores nothing and brings no program. After your yes, Claude can change your website's
+files on a new branch, commit there and run your project's own check. The skills tell it never to
+push or publish, and to send PromptScout nothing from your files. Claude may open public pages and
+forum rules. It reaches PromptScout only through its two MCP servers.
 
 - **Website check, no account**: PromptScout's server reads up to five public pages of the
   website you name, plus its robots.txt and sitemap, and keeps the result for seven days so
@@ -151,9 +153,6 @@ Validate the plugin and the marketplace (needs Claude Code 2.1.281 or later and 
 ```bash
 ./scripts/validate.sh
 ```
-
-It runs `claude plugin validate --strict` on `claude/promptscout` and on the repository root,
-then the static checks in `tests/`.
 
 ## License
 
