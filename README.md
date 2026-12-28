@@ -15,6 +15,13 @@ website check needs no account. This repository holds one folder per plugin targ
 The repository root is also a Claude plugin marketplace named `promptscout`
 ([`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json)).
 
+## What to type first
+
+- **With a free account**, no card needed: connect it in [Claude Code](#install-in-claude-code) or
+  [Claude](#install-on-claudeai-or-in-the-claude-desktop-app), then type "What should I post this
+  week?"
+- **Without any account**: type "Is my website ready for AI search?" and give its address.
+
 ## The Claude plugin
 
 The `promptscout` plugin adds six workflows (skills) to Claude. Four work with your PromptScout
@@ -22,14 +29,15 @@ account:
 
 - **acting-on-opportunities**: reads your Opportunities and does one with you. It writes the post,
   reply, listing or request for you to send, or changes your website's code on a new Git branch for
-  you to review. It marks one done or dismisses it only after you confirm.
+  you to review. Once the work is live, it records its address. It marks one done or dismisses it
+  only after you confirm.
 - **reviewing-each-week**: reads what changed and what finished work brought, then names one thing to
   do, where and why. You can schedule it in Claude.
 - **checking-ai-visibility**: runs the free check when you have no brand or no result yet, after
   you confirm. With results, it reads your Visibility and how it changed, share of voice,
   competitor rankings, cited sources and what an AI engine answered, with date and source.
-- **drafting-content-briefs**: lists and reads your content briefs, and creates a new one only
-  after you confirm.
+- **drafting-content-briefs**: lists and reads your content briefs, and creates a new one from an
+  open Opportunity only after you confirm.
 
 Two work without a PromptScout account:
 
@@ -108,7 +116,10 @@ rewrite them. The website check and the guide use no AI model.
 
 The plugin stores nothing and brings no program. After your yes, Claude can change your website's
 files on a new branch, commit there and run your project's own check. The skills tell it never to
-push or publish, and to send PromptScout nothing from your files. Claude may open public pages and
+push or publish. When you say that work is live, and after your yes, they send PromptScout its public
+address, a one-line note and, for another website, the passage you published there. Apart from the
+website or brand name you give for a check and your reason for a dismissal, they tell Claude to send
+PromptScout nothing else from your files or the conversation. Claude may open public pages and
 forum rules. It reaches PromptScout only through its two MCP servers.
 
 - **Website check, no account**: PromptScout's server reads up to five public pages of the

@@ -1,0 +1,23 @@
+[
+  {
+    "images_commit": "2e9dc99b4aee577942190edeee28a7d8c9f3eae6"
+  },
+  {
+    "path": "/README.md",
+    "live_url": "https://github.com/lukasz-starosta/promptscout-plugins/blob/main/README.md",
+    "behind_login": false,
+    "screens": [
+      "readme-first",
+      "readme-data"
+    ]
+  },
+  {
+    "path": "/claude/promptscout/README.md",
+    "live_url": "https://github.com/lukasz-starosta/promptscout-plugins/blob/main/claude/promptscout/README.md",
+    "behind_login": false,
+    "screens": [
+      "plugin-readme-first",
+      "plugin-readme-data"
+    ]
+  }
+]

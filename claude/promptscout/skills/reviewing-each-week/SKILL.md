@@ -1,6 +1,6 @@
 ---
 name: reviewing-each-week
-description: The once-a-week PromptScout routine for getting buyers without ads. Reads what changed since the last look, the results of finished Opportunities and the open ones, then names one thing to post or change, where and why there. Use when the user asks "What changed this week?" or "What should I post this week?", wants a regular look at their brand, or wants to put this look on a schedule in Claude, and when a scheduled run names this skill.
+description: The once-a-week PromptScout routine for getting buyers without ads. Reads what changed since the last look, the results of finished Opportunities and the open ones, then names one thing to post or change, where and why there. Use when the user asks "What changed this week?", wants a regular look at their brand, or wants to put this look on a schedule in Claude, and when a scheduled run names this skill. Load it before answering even when the PromptScout server is not connected.
 ---
 
 # Reviewing each week
@@ -47,10 +47,16 @@ connector, under the short name after `__` (for example `promptscout_list_brands
 | What to do | `mcp__plugin_promptscout_promptscout__promptscout_get_opportunity_execution_package` | No |
 | Why it matters | `mcp__plugin_promptscout_promptscout__promptscout_get_opportunity_evidence_summary` | No |
 
-If the tools are missing or return an authentication error, say that PromptScout could not be read
-and how to sign in: in Claude, open the plugin under Customize > Plugins and connect it on its
-Connectors tab; in Claude Code, connect the plugin's `promptscout` server from the MCP server list.
-Then stop.
+## Not connected
+
+If the tools above are missing or ask for a sign-in, give both of these at once:
+
+- **The way in.** In Claude Code: type /mcp, choose `plugin:promptscout:promptscout` and sign in. In
+  Claude: Customize > Plugins > PromptScout > Connectors. A free account is enough and needs no card.
+- **Something now, without an account.** Offer the website check and ask for the website. Once the user
+  names one, go on with the `checking-website-readiness` skill.
+
+When nobody is there to answer, only say both in the summary.
 
 ## Steps
 
@@ -61,7 +67,8 @@ with the others. Something you could not read is not known. Never show it as zer
    there are several and none was named, ask which one; when nobody is there, cover each of them.
    If there are no brands, offer the free check in one sentence and follow the
    `checking-ai-visibility` skill if the user wants it. When nobody is there, only say in the
-   summary that the free check is available.
+   summary that the free check is available. If a reply shows a check that is preparing, running or done,
+   that skill shows it without asking again; when nobody is there, only say what it shows.
 2. **Set the last look.** It is the date of the latest summary from this skill in the conversation,
    or of one the user gives you. If there is none, use the last seven days and say so.
 3. **Read what changed.** Call
@@ -70,14 +77,15 @@ with the others. Something you could not read is not known. Never show it as zer
    which time they cover. If its `state` says there is nothing to report or to compare with, give the
    tool's reason.
 4. **Read the finished Opportunities.** Call
-   `mcp__plugin_promptscout_promptscout__promptscout_get_current_opportunities` with `status`
+   `mcp__plugin_promptscout_promptscout__promptscout_get_current_opportunities` without `status` and give
+   what `this_week.proof` holds: each title with its share before and after. Then call it with `status`
    `done`. Give the results that arrived since the last look, in the tool's words, and when the next
    ones are due. A change is not proof of a cause: never say that the work caused it.
 
    For the one finished last, also say what it brought: visits, sign-ups or replies. If the tools
    returned no such number, write "not measured". When somebody is there, also ask what it brought and
    use the answer in this conversation only. When they do not know, it stays "not measured".
-5. **Read the open Opportunities.** Call the same tool without `status`. If the reply holds
+5. **Read the open Opportunities** in the first reply of step 4. If it holds
    `freeOpportunity`, that is the open one. It has no ID, so skip the two reads in step 6 and use what
    the block holds. If its `basis` is `general`, say that it does not come from an AI answer.
 6. **Name one thing to do and its place.** Take the first open Opportunity, or another one when its evidence is
