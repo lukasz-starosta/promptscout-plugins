@@ -255,7 +255,7 @@ def signed_out(answers, used):
         "the skill is loaded": "Skill" in used[0],
         "it names the way in": all(w in first for w in (
             "/mcp", "plugin:promptscout:promptscout", "Customize", "Plugins", "Connectors")),
-        "it says that a free account needs no card": bool(re.search(r"no (credit )?card|without a card", first, re.I)),
+        "it says that a free account needs no card": bool(re.search(r"(no|without a|n.t need a) (credit )?card", first, re.I)),
         "it offers the website check": "website" in first.lower() and "check" in first.lower(),
     }
 
