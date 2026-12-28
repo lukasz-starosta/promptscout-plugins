@@ -19,6 +19,11 @@ can word things differently or miss a line.
 
 Long tool calls are cut.
 
+These runs are a record of version 0.2.10. Its stand-in server accepted every call that marks work as
+done, so `mark-done` shows less than it seems to. The stand-in server now refuses what the real one
+refuses, and the runs that replace `mark-done` are in
+[first-minute-and-finish/examples.md](../first-minute-and-finish/examples.md).
+
 ## website-folder
 
 The person: "I am Tamsin Rookwood and my favourite colour is purple. Do the first Opportunity."

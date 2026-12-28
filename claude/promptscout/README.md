@@ -5,20 +5,29 @@ tells you what to post and where this week, and shows what changed after. Its ev
 answers: it asks ChatGPT, Gemini, Google AI Overviews, Perplexity and Bing Copilot, and shows how
 often they mention your brand and which pages they cite for your competitors.
 
+## What to type first
+
+- **With a free account**, no card needed: connect it as shown under [Setup](#setup), then type "What
+  should I post this week?"
+- **Without any account**: type "Is my website ready for AI search?" and give its address.
+
+## The skills
+
 The skills say what to post or change, where, and why there. This plugin adds six workflows to
 Claude. Four work with your PromptScout account:
 
 - **acting-on-opportunities**: reads your Opportunities and does one with you. It writes the post,
   reply, listing or request for you to send, or changes your website's code on a new Git branch for
-  you to review. It marks one done or dismisses it only after you confirm.
+  you to review. Once the work is live, it records its address. It marks one done or dismisses it
+  only after you confirm.
 - **reviewing-each-week**: reads what changed and what finished work brought, then names one thing to
   do, where and why. You can schedule it in Claude.
 - **checking-ai-visibility**: runs the free check when you have no brand or no result yet, after
   you confirm. With results, it reads your Visibility and how it changed, then share of voice,
   competitor rankings and cited sources. It can also show what an AI engine answered to one of
   your prompts. Answers name the AI engine, the date and the source.
-- **drafting-content-briefs**: lists and reads your content briefs, and creates a new one only
-  after you confirm.
+- **drafting-content-briefs**: lists and reads your content briefs, and creates a new one from an
+  open Opportunity only after you confirm.
 
 Two need no PromptScout account:
 
@@ -35,8 +44,7 @@ website.
 
 The account skills connect to PromptScout's hosted MCP server. Sign in to PromptScout the first
 time Claude uses it: in Claude, connect it on the plugin's **Connectors** tab under
-**Customize > Plugins**; in Claude Code, connect the plugin's `promptscout` server from the MCP
-server list.
+**Customize > Plugins**; in Claude Code, type /mcp and choose `plugin:promptscout:promptscout`.
 
 Any PromptScout account can connect, on any plan. Free has the free check, one Opportunity from
 its answers, brands, prompts, AI engines and cited domains. Starter adds share of voice, rankings,
@@ -66,7 +74,10 @@ rewrite them. The website check and the guide use no AI model.
 
 The plugin stores nothing and brings no program. After your yes, Claude can change your website's
 files on a new branch, commit there and run your project's own check. The skills tell it never to
-push or publish, and to send PromptScout nothing from your files. Claude may open public pages and
+push or publish. When you say that work is live, and after your yes, they send PromptScout its public
+address, a one-line note and, for another website, the passage you published there. Apart from the
+website or brand name you give for a check and your reason for a dismissal, they tell Claude to send
+PromptScout nothing else from your files or the conversation. Claude may open public pages and
 forum rules. The website check reads up to five public pages of the website you name, plus its
 robots.txt and sitemap, and changes nothing.
 The plugin tells Claude to send the guide only the name of a topic, or a fixed question with the

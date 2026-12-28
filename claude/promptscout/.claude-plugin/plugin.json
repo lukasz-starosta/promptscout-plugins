@@ -1,7 +1,7 @@
 {
   "name": "promptscout",
   "displayName": "PromptScout",
-  "version": "0.2.11",
+  "version": "0.2.12",
   "description": "Get buyers without paid ads: Claude reads where your buyers look, says what to post and where this week, and drafts it for you to publish. Free website check, no account needed.",
   "author": {
     "name": "PromptScout",
