@@ -187,6 +187,9 @@ PromptScout nothing, and say that you will record it once it is public.
 1. **Get the public address** if the user has not given it. Never guess it or take it from the
    Opportunity. For work on another website, also get the exact passage they published there, 20 to
    1,200 characters. Your own draft is not that passage: people edit before they post.
+   Then find the open Opportunity it answers by its page and title, with `nextCursor` as `cursor` while
+   there is one. If none fits, look at the ones with `status` `done`, where it may be recorded already. If
+   nothing fits, say so and record nothing.
 2. **Ask:** "Mark '<title>' for <brand> as done in PromptScout, live at <address>? (yes/no)". Show the note
    and the passage that go with it. Call the tool only after the explicit confirmation described above.
 3. **After the yes**, call

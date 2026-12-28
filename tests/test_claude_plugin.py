@@ -704,6 +704,7 @@ class DoTheWorkTests(unittest.TestCase):
         places = [text.index(words) for words in order]
         self.assertEqual(places, sorted(places))
         self.assertIn("ask for a new yes with the new content", text)
+        self.assertIn("If nothing fits, say so and record nothing.", text)
 
     def test_the_routine_only_reads_when_nobody_is_there(self):
         text = self.section("reviewing-each-week", "## Is somebody there?")
