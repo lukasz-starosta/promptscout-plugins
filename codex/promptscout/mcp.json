@@ -1,0 +1,13 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "promptscout": {
+      "type": "streamable-http",
+      "url": "https://mcp.promptscout.app/mcp"
+    },
+    "promptscout-website-audit": {
+      "type": "streamable-http",
+      "url": "https://check.promptscout.app/mcp"
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "promptscout",
+  "version": "0.2.13",
+  "description": "Get buyers without paid ads: Codex reads where your buyers look, says what to post and where this week, and drafts it for you to publish. Free website check, no account needed.",
+  "author": {
+    "name": "PromptScout",
+    "url": "https://www.promptscout.app"
+  },
+  "homepage": "https://www.promptscout.app",
+  "repository": "https://github.com/lukasz-starosta/promptscout-plugins",
+  "license": "MIT",
+  "keywords": [
+    "promptscout",
+    "ai-visibility",
+    "share-of-voice",
+    "seo",
+    "content-briefs",
+    "geo",
+    "aeo",
+    "website-audit",
+    "marketing",
+    "growth",
+    "get-customers"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "PromptScout",
+        "shortDescription": "Get buyers without paid ads",
+        "longDescription": "PromptScout helps small companies get buyers without paid ads. It finds where your buyers look, tells you what to post and where this week, and shows what changed after. The free website check needs no account.",
+        "developerName": "PromptScout",
+        "category": "Productivity",
+        "capabilities": ["Read", "Write"],
+        "websiteURL": "https://www.promptscout.app/?utm_source=codex-plugin&utm_medium=plugin-listing&utm_campaign=codex-plugin",
+        "supportURL": "https://www.promptscout.app/contact",
+        "privacyPolicyURL": "https://www.promptscout.app/privacy",
+        "termsOfServiceURL": "https://www.promptscout.app/terms",
+        "defaultPrompt": [
+          "What should I post this week?",
+          "Is my website ready for AI search?"
+        ],
+        "brandColor": "#2667AC",
+        "composerIcon": "./assets/icon.svg",
+        "logo": "./assets/icon.svg"
+      }
+    }
+  }
+}

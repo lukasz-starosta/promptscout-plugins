@@ -1,0 +1,20 @@
+{
+  "name": "promptscout",
+  "interface": {
+    "displayName": "PromptScout"
+  },
+  "plugins": [
+    {
+      "name": "promptscout",
+      "source": {
+        "source": "local",
+        "path": "./codex/promptscout"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
