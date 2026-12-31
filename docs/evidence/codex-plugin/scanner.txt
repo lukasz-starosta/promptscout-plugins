@@ -1,0 +1,335 @@
+$ sha256sum plugin_scanner-3.63.0-py3-none-any.whl
+cac457e2bcbe8536c12b3e046a7aa523f179e1cb581c0e77fa55668d32e65737  plugin_scanner-3.63.0-py3-none-any.whl
+
+$ plugin-scanner scan . --format text
+Policy profile: default
+🔗 Plugin Scanner v3.63.0
+Scanning repository: .
+Marketplace: ./.agents/plugins/marketplace.json
+Local plugins scanned: 1
+Skipped marketplace entries: 0
+Trust: 46.1/100
+Per-plugin scores:
+  - promptscout: 84/100 (B), trust 46.1/100
+── [agent-plugins:codex/promptscout] Agent Plugin Compatibility (0/0) ──
+  ✅ Agent Plugins 1.0 conformance              +0
+  ✅ Skill resource layout                      +0
+  ✅ Bundled skill optional fields              +0
+  ✅ Local skill file references                +0
+  ✅ Skill resource layout                      +0
+  ✅ Bundled skill optional fields              +0
+  ✅ Local skill file references                +0
+  ✅ Skill resource layout                      +0
+  ✅ Bundled skill optional fields              +0
+  ✅ Local skill file references                +0
+  ✅ Skill resource layout                      +0
+  ✅ Bundled skill optional fields              +0
+  ✅ Local skill file references                +0
+  ✅ Skill resource layout                      +0
+  ✅ Bundled skill optional fields              +0
+  ✅ Local skill file references                +0
+  ✅ Skill resource layout                      +0
+  ✅ Bundled skill optional fields              +0
+  ✅ Local skill file references                +0
+── [agent-plugins:codex/promptscout] Security (21/24) ──
+  ⚠️ SECURITY.md found                          +0
+  ✅ LICENSE found                              +3
+  ✅ No hardcoded secrets                       +7
+  ✅ Runtime credential access                  +0
+  ✅ No dangerous MCP commands                  +4
+  ✅ MCP servers do not receive credential files +0
+  ✅ MCP remote transports are hardened         +4
+  ✅ No approval bypass defaults                +3
+  ✅ Cisco MCP scan completed                   +0
+  ✅ No elevated Cisco MCP findings             +0
+  ✅ MCP sources analyzable                     +0
+── [agent-plugins:codex/promptscout] Skill Security (5/5) ──
+  ✅ Cisco skill scan completed                 +0
+  ✅ No elevated Cisco skill findings           +0
+  ✅ Skills analyzable                          +0
+  ✅ No risky local skill instructions          +5
+── [agent-plugins:codex/promptscout] Operational Security (0/0) ──
+  ✅ Third-party GitHub Actions pinned to SHAs  +0
+  ✅ No write-all GitHub Actions permissions    +0
+  ✅ No privileged untrusted checkout patterns  +0
+  ✅ Dependabot configured for automation surfaces +0
+  ✅ Dependency manifests have lockfiles        +0
+  ✅ npm install lifecycle declarations         +0
+  ✅ npm dependency install script declarations +0
+── [agent-plugins:codex/promptscout] Code Quality (10/10) ──
+  ✅ No eval or Function constructor            +5
+  ✅ No shell injection patterns                +5
+── [claude:.] Claude Marketplace (17/17) ──
+  ✅ Claude manifest exists                     +4
+  ✅ Claude manifest fields                     +5
+  ✅ Claude marketplace structure               +4
+  ✅ Claude custom paths are relative           +4
+── [claude:.] Security (16/16) ──
+  ✅ SECURITY.md found                          +3
+  ✅ LICENSE found                              +3
+  ✅ No hardcoded secrets                       +7
+  ✅ Runtime credential access                  +0
+  ✅ No dangerous MCP commands                  +0
+  ✅ MCP servers do not receive credential files +0
+  ✅ MCP remote transports are hardened         +0
+  ✅ No approval bypass defaults                +3
+── [claude:.] Operational Security (0/0) ──
+  ✅ Third-party GitHub Actions pinned to SHAs  +0
+  ✅ No write-all GitHub Actions permissions    +0
+  ✅ No privileged untrusted checkout patterns  +0
+  ✅ Dependabot configured for automation surfaces +0
+  ✅ Dependency manifests have lockfiles        +0
+  ✅ npm install lifecycle declarations         +0
+  ✅ npm dependency install script declarations +0
+── [claude:.] Code Quality (10/10) ──
+  ✅ No eval or Function constructor            +5
+  ✅ No shell injection patterns                +5
+── [claude:claude/promptscout] Claude Plugin (18/18) ──
+  ✅ Claude manifest exists                     +4
+  ✅ Claude manifest fields                     +5
+  ✅ Claude marketplace structure               +0
+  ✅ Claude custom paths are relative           +4
+  ✅ Claude hooks and skills are parseable      +5
+── [claude:claude/promptscout] Security (21/24) ──
+  ⚠️ SECURITY.md found                          +0
+  ✅ LICENSE found                              +3
+  ✅ No hardcoded secrets                       +7
+  ✅ Runtime credential access                  +0
+  ✅ No dangerous MCP commands                  +4
+  ✅ MCP servers do not receive credential files +0
+  ✅ MCP remote transports are hardened         +4
+  ✅ No approval bypass defaults                +3
+── [claude:claude/promptscout] Operational Security (0/0) ──
+  ✅ Third-party GitHub Actions pinned to SHAs  +0
+  ✅ No write-all GitHub Actions permissions    +0
+  ✅ No privileged untrusted checkout patterns  +0
+  ✅ Dependabot configured for automation surfaces +0
+  ✅ Dependency manifests have lockfiles        +0
+  ✅ npm install lifecycle declarations         +0
+  ✅ npm dependency install script declarations +0
+── [claude:claude/promptscout] Code Quality (10/10) ──
+  ✅ No eval or Function constructor            +5
+  ✅ No shell injection patterns                +5
+── [codex:.] Repository Marketplace (15/15) ──
+  ✅ marketplace.json valid                     +5
+  ✅ Policy fields present                      +5
+  ✅ Marketplace sources are safe               +5
+── [codex:.] Repository Operational Security (0/0) ──
+  ✅ Third-party GitHub Actions pinned to SHAs  +0
+  ✅ No write-all GitHub Actions permissions    +0
+  ✅ No privileged untrusted checkout patterns  +0
+  ✅ Dependabot configured for automation surfaces +0
+  ✅ Dependency manifests have lockfiles        +0
+  ✅ npm install lifecycle declarations         +0
+  ✅ npm dependency install script declarations +0
+── [codex:.] promptscout · Manifest Validation (28/31) ──
+  ✅ plugin.json exists                         +4
+  ✅ Valid JSON                                 +4
+  ✅ Required fields present                    +5
+  ✅ Version follows semver                     +3
+  ✅ Name is kebab-case                         +2
+  ✅ Recommended metadata present               +4
+  ✅ Interface metadata complete if declared    +3
+  ⚠️ Interface links and assets valid if declared +0
+  ✅ Declared paths are safe                    +3
+── [codex:.] promptscout · Security (13/16) ──
+  ⚠️ SECURITY.md found                          +0
+  ✅ LICENSE found                              +3
+  ✅ No hardcoded secrets                       +7
+  ✅ Runtime credential access                  +0
+  ✅ No dangerous MCP commands                  +0
+  ✅ MCP servers do not receive credential files +0
+  ✅ MCP remote transports are hardened         +0
+  ✅ No approval bypass defaults                +3
+  ✅ Cisco MCP scan completed                   +0
+  ✅ No elevated Cisco MCP findings             +0
+  ✅ MCP sources analyzable                     +0
+── [codex:.] promptscout · Best Practices (9/15) ──
+  ⚠️ README.md found                            +0
+  ✅ Skills directory exists if declared        +3
+  ✅ SKILL.md frontmatter                       +3
+  ✅ No .env files committed                    +3
+  ⚠️ .codexignore found                         +0
+── [codex:.] promptscout · Skill Security (5/5) ──
+  ✅ Cisco skill scan completed                 +0
+  ✅ No elevated Cisco skill findings           +0
+  ✅ Skills analyzable                          +0
+  ✅ No risky local skill instructions          +5
+── [codex:.] promptscout · Code Quality (10/10) ──
+  ✅ No eval or Function constructor            +5
+  ✅ No shell injection patterns                +5
+Findings: critical:0, high:0, medium:0, low:3, info:2
+Integration Status:
+  - agent-plugins-conformance:1: completed - Portable plugin conforms to Agent Plugins 1.0.
+  - cisco-mcp-scanner[agent-plugins:1]: CiscoIntegrationStatus.UNAVAILABLE - Cisco MCP scanner not installed; deep MCP scan skipped.
+  - cisco-skill-scanner[agent-plugins:1]: CiscoIntegrationStatus.UNAVAILABLE - Cisco skill scanner not installed or resolves to an unsafe path; deep skill scan skipped.
+  - codex:promptscout-plugins / promptscout / cisco-skill-scanner: CiscoIntegrationStatus.UNAVAILABLE - Cisco skill scanner not installed or resolves to an unsafe path; deep skill scan skipped.
+  - codex:promptscout-plugins / promptscout / cisco-mcp-scanner: CiscoIntegrationStatus.SKIPPED - No .mcp.json found.
+Guard coverage context:
+  Detected runtime surfaces: mcp_tool, prompt
+  This is a static mapping from scanned package surfaces to Guard's declared coverage. It does not prove that Guard is installed, that the host version is supported, or that a live action was blocked. For a standalone MCP server, Agent Skill, or portable plugin, check the coverage matrix for the host that loads it.
+  - Claude Code / mcp_tool: configured via PreToolUse (blocking; approval, block, observe)
+  - Claude Code / prompt: configured via UserPromptSubmit (screening; approval, block, observe)
+  Coverage matrix: https://github.com/hashgraph-online/hol-guard/blob/main/docs/guard/harness-claims.md
+  Install Guard locally: https://github.com/hashgraph-online/hol-guard/blob/main/docs/guard/get-started.md
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Final Score: 92/100 (A - Excellent)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+$ plugin-scanner scan codex/promptscout --format text
+Policy profile: default
+🔗 Plugin Scanner v3.63.0
+Scanning repository: ./codex/promptscout
+Marketplace: not found
+Local plugins scanned: 1
+Skipped marketplace entries: 0
+Trust: 46.1/100
+Per-plugin scores:
+  - promptscout: 84/100 (B), trust 46.1/100
+── [agent-plugins:.] Agent Plugin Compatibility (0/0) ──
+  ✅ Agent Plugins 1.0 conformance              +0
+  ✅ Skill resource layout                      +0
+  ✅ Bundled skill optional fields              +0
+  ✅ Local skill file references                +0
+  ✅ Skill resource layout                      +0
+  ✅ Bundled skill optional fields              +0
+  ✅ Local skill file references                +0
+  ✅ Skill resource layout                      +0
+  ✅ Bundled skill optional fields              +0
+  ✅ Local skill file references                +0
+  ✅ Skill resource layout                      +0
+  ✅ Bundled skill optional fields              +0
+  ✅ Local skill file references                +0
+  ✅ Skill resource layout                      +0
+  ✅ Bundled skill optional fields              +0
+  ✅ Local skill file references                +0
+  ✅ Skill resource layout                      +0
+  ✅ Bundled skill optional fields              +0
+  ✅ Local skill file references                +0
+── [agent-plugins:.] Security (21/24) ──
+  ⚠️ SECURITY.md found                          +0
+  ✅ LICENSE found                              +3
+  ✅ No hardcoded secrets                       +7
+  ✅ Runtime credential access                  +0
+  ✅ No dangerous MCP commands                  +4
+  ✅ MCP servers do not receive credential files +0
+  ✅ MCP remote transports are hardened         +4
+  ✅ No approval bypass defaults                +3
+  ✅ Cisco MCP scan completed                   +0
+  ✅ No elevated Cisco MCP findings             +0
+  ✅ MCP sources analyzable                     +0
+── [agent-plugins:.] Skill Security (5/5) ──
+  ✅ Cisco skill scan completed                 +0
+  ✅ No elevated Cisco skill findings           +0
+  ✅ Skills analyzable                          +0
+  ✅ No risky local skill instructions          +5
+── [agent-plugins:.] Operational Security (0/0) ──
+  ✅ Third-party GitHub Actions pinned to SHAs  +0
+  ✅ No write-all GitHub Actions permissions    +0
+  ✅ No privileged untrusted checkout patterns  +0
+  ✅ Dependabot configured for automation surfaces +0
+  ✅ Dependency manifests have lockfiles        +0
+  ✅ npm install lifecycle declarations         +0
+  ✅ npm dependency install script declarations +0
+── [agent-plugins:.] Code Quality (10/10) ──
+  ✅ No eval or Function constructor            +5
+  ✅ No shell injection patterns                +5
+── [codex:.] Manifest Validation (28/31) ──
+  ✅ plugin.json exists                         +4
+  ✅ Valid JSON                                 +4
+  ✅ Required fields present                    +5
+  ✅ Version follows semver                     +3
+  ✅ Name is kebab-case                         +2
+  ✅ Recommended metadata present               +4
+  ✅ Interface metadata complete if declared    +3
+  ⚠️ Interface links and assets valid if declared +0
+  ✅ Declared paths are safe                    +3
+── [codex:.] Security (13/16) ──
+  ⚠️ SECURITY.md found                          +0
+  ✅ LICENSE found                              +3
+  ✅ No hardcoded secrets                       +7
+  ✅ Runtime credential access                  +0
+  ✅ No dangerous MCP commands                  +0
+  ✅ MCP servers do not receive credential files +0
+  ✅ MCP remote transports are hardened         +0
+  ✅ No approval bypass defaults                +3
+  ✅ Cisco MCP scan completed                   +0
+  ✅ No elevated Cisco MCP findings             +0
+  ✅ MCP sources analyzable                     +0
+── [codex:.] Operational Security (0/0) ──
+  ✅ Third-party GitHub Actions pinned to SHAs  +0
+  ✅ No write-all GitHub Actions permissions    +0
+  ✅ No privileged untrusted checkout patterns  +0
+  ✅ Dependabot configured for automation surfaces +0
+  ✅ Dependency manifests have lockfiles        +0
+  ✅ npm install lifecycle declarations         +0
+  ✅ npm dependency install script declarations +0
+── [codex:.] Best Practices (9/15) ──
+  ⚠️ README.md found                            +0
+  ✅ Skills directory exists if declared        +3
+  ✅ SKILL.md frontmatter                       +3
+  ✅ No .env files committed                    +3
+  ⚠️ .codexignore found                         +0
+── [codex:.] Marketplace (0/0) ──
+  ✅ marketplace.json valid                     +0
+  ✅ Policy fields present                      +0
+  ✅ Marketplace sources are safe               +0
+── [codex:.] Skill Security (5/5) ──
+  ✅ Cisco skill scan completed                 +0
+  ✅ No elevated Cisco skill findings           +0
+  ✅ Skills analyzable                          +0
+  ✅ No risky local skill instructions          +5
+── [codex:.] Code Quality (10/10) ──
+  ✅ No eval or Function constructor            +5
+  ✅ No shell injection patterns                +5
+Findings: critical:0, high:0, medium:0, low:2, info:2
+Integration Status:
+  - agent-plugins-conformance:1: completed - Portable plugin conforms to Agent Plugins 1.0.
+  - cisco-mcp-scanner[agent-plugins:1]: CiscoIntegrationStatus.UNAVAILABLE - Cisco MCP scanner not installed; deep MCP scan skipped.
+  - cisco-skill-scanner[agent-plugins:1]: CiscoIntegrationStatus.UNAVAILABLE - Cisco skill scanner not installed or resolves to an unsafe path; deep skill scan skipped.
+  - codex:promptscout / cisco-skill-scanner: CiscoIntegrationStatus.UNAVAILABLE - Cisco skill scanner not installed or resolves to an unsafe path; deep skill scan skipped.
+  - codex:promptscout / cisco-mcp-scanner: CiscoIntegrationStatus.SKIPPED - No .mcp.json found.
+Guard coverage context:
+  Detected runtime surfaces: mcp_tool, prompt
+  This is a static mapping from scanned package surfaces to Guard's declared coverage. It does not prove that Guard is installed, that the host version is supported, or that a live action was blocked. For a standalone MCP server, Agent Skill, or portable plugin, check the coverage matrix for the host that loads it.
+  - Codex / prompt: configured via UserPromptSubmit (screening; approval, block, observe)
+  Coverage matrix: https://github.com/hashgraph-online/hol-guard/blob/main/docs/guard/harness-claims.md
+  Install Guard locally: https://github.com/hashgraph-online/hol-guard/blob/main/docs/guard/get-started.md
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Final Score: 87/100 (B - Good)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+$ plugin-scanner verify . --format text
+Verification: PASS
+✅ marketplace: marketplace manifest parses - .agents/plugins/marketplace.json is valid JSON
+✅ marketplace: marketplace name - Marketplace name is declared
+✅ marketplace: plugins listed - plugins found
+✅ marketplace: discovery simulation - Marketplace entries are discoverable
+✅ marketplace: policy metadata - Marketplace policy metadata is complete
+✅ manifest: promptscout · plugin.json parses - .codex-plugin/plugin.json is valid JSON
+✅ manifest: promptscout · required fields - All required manifest fields are present
+✅ manifest: promptscout · interface metadata - interface metadata is publishable
+✅ manifest: promptscout · capability enumeration - Capabilities are declared for discovery
+✅ manifest: promptscout · interface assets - Declared interface assets resolve inside the plugin
+✅ marketplace: promptscout · marketplace optional - No marketplace manifest present
+✅ mcp: promptscout · .mcp.json optional - .mcp.json not present
+✅ skills: promptscout · skill manifests - 6 skill manifest(s) found
+✅ skills: promptscout · skill frontmatter - All skill manifests contain frontmatter
+✅ skills: promptscout · skill references - Skill references resolve within the plugin
+✅ apps: promptscout · apps optional - .app.json not present
+✅ assets: promptscout · asset size - asset files are non-empty
+
+$ plugin-scanner verify codex/promptscout --format text
+Verification: PASS
+✅ manifest: plugin.json parses - .codex-plugin/plugin.json is valid JSON
+✅ manifest: required fields - All required manifest fields are present
+✅ manifest: interface metadata - interface metadata is publishable
+✅ manifest: capability enumeration - Capabilities are declared for discovery
+✅ manifest: interface assets - Declared interface assets resolve inside the plugin
+✅ marketplace: marketplace optional - No marketplace manifest present
+✅ mcp: .mcp.json optional - .mcp.json not present
+✅ skills: skill manifests - 6 skill manifest(s) found
+✅ skills: skill frontmatter - All skill manifests contain frontmatter
+✅ skills: skill references - Skill references resolve within the plugin
+✅ apps: apps optional - .app.json not present
+✅ assets: asset size - asset files are non-empty

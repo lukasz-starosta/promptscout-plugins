@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 32 32">
+  <title>PromptScout</title>
+  <defs><linearGradient id="mark" gradientUnits="userSpaceOnUse" x1="0.44" y1="2.97" x2="8.01" y2="54.46"><stop offset="0" stop-color="#2667ac"/><stop offset="1" stop-color="#69b7d8"/></linearGradient></defs>
+  <path fill="url(#mark)" fill-rule="evenodd" d="M5.17 4.52C5.22 4.2 5.51 3.88 5.82 3.79L17.38 0.61C25.71 -1.68 31.6 2.63 30.52 10.26C29.84 15.06 25.04 20.12 19.79 21.56L9.93 24.28C9.61 24.36 9.32 24.68 9.28 25L8.64 29.57C8.59 29.88 8.3 30.2 7.99 30.29L1.84 31.98C1.53 32.06 1.31 31.88 1.36 31.57L5.17 4.52ZM12.21 8.1L17.63 6.61C21.39 5.58 24.07 7.37 23.61 10.6C23.32 12.64 21.52 14.73 19.59 15.26L10.86 17.66C10.55 17.75 10.33 17.57 10.37 17.25L11.56 8.82C11.61 8.51 11.89 8.19 12.21 8.1Z"/>
+</svg>

@@ -11,6 +11,7 @@ website check needs no account. This repository holds one folder per plugin targ
 | Folder | Target | Status |
 | :- | :- | :- |
 | [`claude/promptscout`](claude/promptscout) | Claude (Claude Code, claude.ai, Cowork) | Available |
+| [`codex/promptscout`](codex/promptscout) | Codex | Available |
 
 The repository root is also a Claude plugin marketplace named `promptscout`
 ([`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json)).
@@ -99,6 +100,17 @@ or, in your website's folder, "Do the first Opportunity".
    and sign in.
 
 The plugin is then on your account in chat, Cowork and Claude Code.
+
+### Install in Codex
+
+```bash
+codex plugin marketplace add lukasz-starosta/promptscout-plugins
+codex plugin add promptscout@promptscout
+codex mcp login promptscout
+```
+
+The last line signs in to PromptScout. The website check works without it: start a new Codex chat and
+type `$promptscout:checking-website-readiness example.com`.
 
 ## PromptScout's own offer
 
