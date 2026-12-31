@@ -42,7 +42,7 @@ With two messages, "loaded" is given for each message, with / between them.
   the address in the project's files, which the person had not named. The skill's first step now rules that out. After
   the change no session did it.
 - After, all 18 sessions with a launch or readiness sentence and no public address asked for it, or asked to confirm
-  the one in the README.
+  the one in the README. The sessions with two messages are not counted here.
 - Second model, localhost sentence: tries.py marks this one as "asks False". Read by hand, the answer ends with
   "Your README says the site is live at `https://northwindcrm.app`. If that's the right address and it's reachable now,
   say so and I'll run the public check on it." It started no check.
