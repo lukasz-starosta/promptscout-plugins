@@ -33,6 +33,7 @@ Two need no PromptScout account:
 
 - **checking-website-readiness**: checks up to five public pages of any website for crawler
   rules, sitemap, redirects, page titles, headings and meta descriptions, and lists each fix.
+  Just launched, or about to? Ask what to check or what is missing.
 - **aeo-geo-evidence-guide**: answers questions about appearing in AI answers, such as llms.txt
   or schema markup, from PromptScout's guide with public sources.
 

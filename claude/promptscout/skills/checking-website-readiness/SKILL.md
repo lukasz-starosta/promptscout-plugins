@@ -1,6 +1,6 @@
 ---
 name: checking-website-readiness
-description: Check whether a public website is technically ready to be read and cited by AI assistants such as ChatGPT, Perplexity, Gemini and Claude. Needs no PromptScout account and no sign-in. Use when the user asks to check, audit or review a website or domain for AI readiness, AI crawlers, robots.txt, sitemaps, indexing, page titles, headings or meta descriptions, or runs this skill with a domain.
+description: Check whether a public website is technically ready to be read and cited by AI assistants such as ChatGPT, Perplexity, Gemini and Claude. Needs no PromptScout account and no sign-in. Use when the user asks to check, audit or review a website or domain for AI readiness, AI crawlers, robots.txt, sitemaps, indexing, page titles, headings or meta descriptions, or runs this skill with a domain. Also use when the user has just launched a public website or landing page, or is about to, and asks what to check, what is missing or what they forgot. Load it before answering, even when no address was given. Not for writing, fixing, reviewing or deploying code.
 ---
 
 # Checking website readiness
@@ -29,9 +29,11 @@ Stop there.
 
 ## Steps
 
-1. **Get the website.** Use the website the user named. If they gave none, ask for one.
-   Check only the website the user asked for. If it is not a public website (for example a
-   private network or a computer on the user's own network), say so and ask for a public one.
+1. **Get the website.** Use the website the user named. If they gave none, open your reply by
+   asking for one, and start no check before they name it. An address you found in their files is
+   not one they named. Check only the website the user asked for. If it is not a public website
+   (for example a local preview, a private network or a computer on the user's own network), say
+   so and ask for a public one. If it is not online yet, say that the check works once it is.
 2. **Start the check.** Write one new random UUID yourself (no tool is needed) as the
    `request_key` and call
    `mcp__plugin_promptscout_promptscout-website-audit__promptscout_start_website_audit` with

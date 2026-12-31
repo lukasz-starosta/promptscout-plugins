@@ -299,7 +299,7 @@ class ManifestTests(unittest.TestCase):
 
     def test_version_and_keywords(self):
         plugin = json.loads(read(PLUGIN / ".claude-plugin" / "plugin.json"))
-        self.assertEqual(plugin["version"], "0.2.12")
+        self.assertEqual(plugin["version"], "0.2.13")
         self.assertEqual(plugin["keywords"], KEYWORDS)
 
 
