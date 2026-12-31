@@ -45,6 +45,33 @@ paid call was made.
 - `codex mcp login promptscout` finds the plugin's server; another name gives "No MCP server named". This was
   also tried with the local server.
 
+## Sign-in from Codex
+
+`codex mcp login promptscout`, the last line of the README's install part, was run against the live site. A small
+script stood in for the desktop's browser command and kept the address that Codex opened. Chromium then opened
+that address:
+
+```text
+$ codex mcp login promptscout
+Authorize `promptscout` by opening this URL in your browser: (one-time address on PromptScout's sign-in service)
+
+302  PromptScout's sign-in service
+307  https://www.promptscout.app/oauth/mcp/consent
+200  https://www.promptscout.app/auth/login     "Log in to your account"
+```
+
+- Codex registered itself with the sign-in service and waited for the answer until it was stopped.
+- **Sign up** on that page leads to `/auth/sign-up` with the approval screen as the next page.
+- Pictures: `after-codex-sign-in-1440.png` and `after-codex-sign-in-390.png`.
+- It stops there. This session has no local copy or preview of the PromptScout app, so no account was made.
+
+## Icon
+
+`after-plugin-icon-1440.png` shows `codex/promptscout/assets/icon.svg` at 32 and 512 pixels on white and on
+`#212121`; `after-plugin-icon-390.png` is the same for a narrow screen.
+
+The pictures are in the commit that `pages.json` names as `images_commit`.
+
 ## Before this change
 
 The repository could already be added in Codex, which reads the Claude marketplace when there is no Codex one.
@@ -53,6 +80,6 @@ way to sign in, and named tools that Codex does not have.
 
 ## Not tried
 
-- A sign-in to PromptScout from Codex, and an answer from a real model.
+- The steps after the log-in page (account, **Allow**, return to Codex), and an answer from a real model.
 - The ChatGPT desktop app and its scheduled tasks. Those lines follow OpenAI's page
   https://learn.chatgpt.com/docs/automations.

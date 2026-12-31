@@ -22,7 +22,8 @@ CODEX = ROOT / "codex" / "promptscout"
 SCHEMAS = ROOT / "tests" / "schemas"
 MARKETPLACE = ROOT / ".agents" / "plugins" / "marketplace.json"
 NEW_FILES = [
-    ROOT / "SECURITY.md", ROOT / "docs" / "listing-codex.md", ROOT / "scripts" / "sync_codex_plugin.py", MARKETPLACE,
+    ROOT / "SECURITY.md", ROOT / "docs" / "listing-codex.md", ROOT / "docs" / "user-flows.md",
+    ROOT / "scripts" / "sync_codex_plugin.py", MARKETPLACE,
 ]
 EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}")
 SECRET = re.compile(
