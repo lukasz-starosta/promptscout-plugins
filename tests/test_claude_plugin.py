@@ -30,7 +30,8 @@ AUDIT_PREFIX = f"mcp__plugin_promptscout_{AUDIT_SERVER}__"
 LISTING_DESCRIPTION = (
     "Get buyers without paid ads: Claude reads where your buyers look, says where to post or promote your app "
     "and what to write this week, and drafts it for you to publish. Free website check, no account needed. "
-    "A free account gets one action, Starter new ones every week."
+    "A free account gets one action, Starter new ones every week. "
+    'Ask "where to post my app", "promote my app", "get users for my app" or "get customers".'
 )
 # The 0.2.0 listing text, which read as if every skill needed an account.
 OLD_DESCRIPTION = (
@@ -797,15 +798,17 @@ class FirstMinuteTests(unittest.TestCase):
 class MakerQuestionTests(unittest.TestCase):
     """Somebody who built an app finds the plugin by their own question."""
 
-    # Each question, and the words that must name what it asks for.
+    # What people type in the search of plugins. Claude Code's finds a plugin only by the exact words.
+    SEARCHES = ("promote my app", "get users for my app", "where to post my app", "get users", "get customers")
+    # Each question, and the words that name what it asks for in the skill's and the plugin's description.
     QUESTIONS = {
-        "promote my app": ("promote my app", "promote-app"),
-        "get users for my app": ("first users", "get-users"),
-        "where to post my app": ("post my app", "where to post"),
-        "get users": ("how to get customers, buyers or users", "get-users"),
-        "get customers": ("how to get customers", "get-customers"),
+        "promote my app": ("promote my app", "promote my app"),
+        "get users for my app": ("first users", "get users for my app"),
+        "where to post my app": ("post my app", "where to post my app"),
+        "get users": ("how to get customers, buyers or users", "get users"),
+        "get customers": ("how to get customers", "get customers"),
         "Where do I promote my app to get users?": ("promote my app", "promote your app"),
-        "How do I get my first users?": ("how do I get my first users", "get-users"),
+        "How do I get my first users?": ("how do I get my first users", "get users"),
         "I launched my app, what should I write and where?": ("what to post and where", "what to write"),
     }
     UNRELATED = ("write a unit test", "fix this bug", "deploy to staging", "translate this text")
@@ -816,8 +819,11 @@ class MakerQuestionTests(unittest.TestCase):
         return frontmatter(skill_text("acting-on-opportunities"))["description"]
 
     def listing(self):
-        data = json.loads(read(PLUGIN / ".claude-plugin" / "plugin.json"))
-        return " ".join([data["description"], *data["keywords"]])
+        return json.loads(read(PLUGIN / ".claude-plugin" / "plugin.json"))["description"]
+
+    def test_the_listing_holds_each_search_word_for_word(self):
+        for search in self.SEARCHES:
+            self.assertIn(search, self.listing().lower())
 
     def test_each_question_is_named(self):
         for question, (in_skill, in_listing) in self.QUESTIONS.items():
@@ -826,7 +832,7 @@ class MakerQuestionTests(unittest.TestCase):
                 self.assertIn(in_listing, self.listing())
 
     def test_other_work_is_not_named(self):
-        said = set(re.findall(r"[a-z]+", f"{self.skill()} {self.listing()}".lower()))
+        said = set(re.findall(r"[a-z]+", f"{self.skill()} {self.listing()} {' '.join(KEYWORDS)}".lower()))
         for question in self.UNRELATED:
             subject = set(question.split()) - self.SMALL
             self.assertEqual(subject & said, set(), question)

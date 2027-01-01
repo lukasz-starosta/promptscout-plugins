@@ -28,9 +28,26 @@ PromptScout nothing. The skill's description grows by 16 words, its text by one 
   skill's description are therefore not proven to change which skill loads. What changed is the answer: it now opens with
   a free check and says what comes next.
 - "write a unit test" and "Fix this bug" load no PromptScout skill, before and after.
-- Not measured: whether the directory search in Claude finds the plugin by the new words. That shows only after release.
 - The reply of the account without a brand is our own wording ([no_brand_server.py](no_brand_server.py)).
 - One session for each signed-out question, so a rare different answer would not show.
+
+## The plugin search in Claude Code
+
+`/plugin` > Discover in Claude Code 2.1.358 on 2027-01-01, with this repository added as a marketplace: commit ecde637
+before, this branch after. The search finds a plugin by exact words. "promote my app" did not find a text that only
+says "promote your app", so the description quotes the searches.
+
+| Search | Before | After |
+| :- | :- | :- |
+| promote my app | not found | found |
+| get users for my app | not found | found |
+| where to post my app | not found | found |
+| get users | not found | found |
+| get customers | not found | found, second |
+| write a unit test | not found | not found |
+
+This is a local copy, not the public directory, which still shows the published version. The search for connectors in
+Claude reads the connector's own listing in the portal, not these files, and was not measured.
 
 ## Answers, whole
 
