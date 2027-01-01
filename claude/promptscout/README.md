@@ -1,9 +1,10 @@
 # PromptScout for Claude
 
 PromptScout helps small companies get buyers without paid ads. It finds where your buyers look,
-tells you what to post and where this week, and shows what changed after. Its evidence is AI
-answers: it asks ChatGPT, Gemini, Google AI Overviews, Perplexity and Bing Copilot, and shows how
-often they mention your brand and which pages they cite for your competitors.
+tells you where to post or promote your app and what to write this week, and shows what changed
+after. Its evidence is AI answers: it asks ChatGPT, Gemini, Google AI Overviews, Perplexity and
+Bing Copilot, and shows how often they mention your brand and which pages they cite for your
+competitors.
 
 ## What to type first
 

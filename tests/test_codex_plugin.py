@@ -164,6 +164,13 @@ class CopyTests(unittest.TestCase):
             self.assertTrue(path.is_file(), f"{name}: run python3 scripts/sync_codex_plugin.py")
             self.assertEqual(path.read_text(encoding="utf-8"), text, f"{name}: run python3 scripts/sync_codex_plugin.py")
 
+    def test_both_copies_of_the_opportunities_skill_are_equal(self):
+        name = "skills/acting-on-opportunities/SKILL.md"
+        claude, codex = ((folder / name).read_text(encoding="utf-8") for folder in (CLAUDE, CODEX))
+        self.assertEqual(codex.split("\n---\n")[0], claude.split("\n---\n")[0])
+        # The rest differs only in tool names and the way to sign in.
+        self.assertEqual(codex, sync.codex_text(claude))
+
     def test_the_plugin_holds_nothing_else(self):
         own = {"plugin.json", "mcp.json", "assets/icon.svg"}
         self.assertEqual({str(p.relative_to(CODEX)) for p in codex_files()}, own | set(sync.copies()))

@@ -1,6 +1,6 @@
 ---
 name: acting-on-opportunities
-description: Do the work that helps a brand get buyers without ads. Reads PromptScout Opportunities, which say what to post or change, where and why there, then writes the post, reply, listing or request, or makes the change in the website's own code on a new branch. Use when the user asks "What should I post this week?", how to get customers, buyers or users, what to post and where, or what to do next to improve AI visibility, wants to see, explain or do an Opportunity ("do the first Opportunity"), asks "Did my work help?", says that work is published or done, wants to dismiss an Opportunity, or sends only the name PromptScout. Load it before answering even when the PromptScout server is not connected.
+description: Do the work that helps a brand get buyers without ads. Reads PromptScout Opportunities, which say what to post or change, where and why there, then writes the post, reply, listing or request, or makes the change in the website's own code on a new branch. Use when the user asks "What should I post this week?", "where can I post my app", "how do I get my first users" or "promote my app", how to get customers, buyers or users, what to post and where, or what to do next to improve AI visibility, wants to see, explain or do an Opportunity ("do the first Opportunity"), asks "Did my work help?", says that work is published or done, wants to dismiss an Opportunity, or sends only the name PromptScout. Load it before answering even when the PromptScout server is not connected.
 ---
 
 # Acting on Opportunities
@@ -57,6 +57,20 @@ If the tools above are missing or ask for a sign-in, give both of these at once:
   names one, go on with the `checking-website-readiness` skill.
 
 When nobody is there to answer, only say both in the summary.
+
+## Where to promote an app, before the first brand
+
+When the user asks where to post or promote their app, or how to get their first users, and there is no
+account or no brand yet, open your answer with a free check:
+
+- **Not connected:** offer the website check and ask for the app's public website. Then give the way in, as
+  described under "Not connected".
+- **Connected, without a brand:** offer the free check, as step 1 below says.
+
+Then say in one sentence what comes next: the free check of a free account gives one Opportunity, which
+says what to post or change, where, and why there. Both checks need a public website, so say so if the app
+has none. If you also name places from your own knowledge, say that they do not come from PromptScout.
+Promise no users, sales or traffic.
 
 ## Steps
 

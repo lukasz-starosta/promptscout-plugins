@@ -1,7 +1,7 @@
 {
   "name": "promptscout",
-  "version": "0.2.13",
-  "description": "Get buyers without paid ads: Codex reads where your buyers look, says what to post and where this week, and drafts it for you to publish. Free website check, no account needed.",
+  "version": "0.2.14",
+  "description": "Get buyers without paid ads: Codex reads where your buyers look, says where to post or promote your app and what to write this week, and drafts it for you to publish. Free website check, no account needed. A free account gets one action, Starter new ones every week. Ask \"where to post my app\", \"promote my app\", \"get users for my app\" or \"get customers\".",
   "author": {
     "name": "PromptScout",
     "url": "https://www.promptscout.app"
@@ -20,14 +20,18 @@
     "website-audit",
     "marketing",
     "growth",
-    "get-customers"
+    "get-customers",
+    "launch",
+    "promote-app",
+    "get-users",
+    "indie-hackers"
   ],
   "skills": "./skills/",
   "mcpServers": "./mcp.json",
   "interface": {
     "displayName": "PromptScout",
     "shortDescription": "Get buyers without paid ads",
-    "longDescription": "PromptScout helps small companies get buyers without paid ads. It finds where your buyers look, tells you what to post and where this week, and shows what changed after. The free website check needs no account.",
+    "longDescription": "PromptScout helps small companies get buyers without paid ads. It finds where your buyers look, tells you where to post or promote your app and what to write this week, and shows what changed after. The free website check needs no account. A free account gets one action, Starter new ones every week.",
     "developerName": "PromptScout",
     "category": "Productivity",
     "capabilities": [

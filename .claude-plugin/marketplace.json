@@ -1,7 +1,7 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "promptscout",
-  "description": "PromptScout for Claude: get buyers without paid ads. What to post and where, drafted by your agent. Includes a free website check that needs no account.",
+  "description": "PromptScout for Claude: get buyers without paid ads. Says where to post or promote your app and what to write this week, drafted by your agent. Includes a free website check that needs no account. A free account gets one action, Starter new ones every week.",
   "owner": {
     "name": "PromptScout",
     "url": "https://www.promptscout.app"
@@ -10,7 +10,7 @@
     {
       "name": "promptscout",
       "source": "./claude/promptscout",
-      "description": "Get buyers without paid ads: Claude reads where your buyers look, says what to post and where this week, and drafts it for you to publish. Free website check, no account needed."
+      "description": "Get buyers without paid ads: Claude reads where your buyers look, says where to post or promote your app and what to write this week, and drafts it for you to publish. Free website check, no account needed. A free account gets one action, Starter new ones every week. Ask \"where to post my app\", \"promote my app\", \"get users for my app\" or \"get customers\"."
     }
   ]
 }
