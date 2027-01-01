@@ -28,3 +28,5 @@
 2. With an open Opportunity, the skill names what to post or change, where and why, and does one with you.
 3. Without a brand, it offers the free check and waits for a yes.
 4. Not signed in, it gives the sign-in command and offers the website check.
+5. Asked "Where can I post my app?", "How do I get my first users?" or "Promote my app" in state 3 or 4, it
+   opens with that free check and says in one sentence what comes next.

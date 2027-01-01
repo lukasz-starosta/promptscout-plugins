@@ -1,8 +1,8 @@
 {
   "name": "promptscout",
   "displayName": "PromptScout",
-  "version": "0.2.13",
-  "description": "Get buyers without paid ads: Claude reads where your buyers look, says what to post and where this week, and drafts it for you to publish. Free website check, no account needed.",
+  "version": "0.2.14",
+  "description": "Get buyers without paid ads: Claude reads where your buyers look, says where to post or promote your app and what to write this week, and drafts it for you to publish. Free website check, no account needed. A free account gets one action, Starter new ones every week.",
   "author": {
     "name": "PromptScout",
     "url": "https://www.promptscout.app"
@@ -21,7 +21,11 @@
     "website-audit",
     "marketing",
     "growth",
-    "get-customers"
+    "get-customers",
+    "launch",
+    "promote-app",
+    "get-users",
+    "indie-hackers"
   ],
   "supportUrl": "https://www.promptscout.app/contact",
   "privacyPolicyUrl": "https://www.promptscout.app/privacy",

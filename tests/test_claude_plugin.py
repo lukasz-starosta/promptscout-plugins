@@ -26,10 +26,11 @@ AUDIT_SERVER = "promptscout-website-audit"
 AUDIT_URL = "https://check.promptscout.app/mcp"
 AUDIT_PREFIX = f"mcp__plugin_promptscout_{AUDIT_SERVER}__"
 
-# The plugin's directory listing text (task SL-2699): buyers without paid ads first, the free check last.
+# The plugin's directory listing text (task SL-2699): buyers without paid ads first, then the free check.
 LISTING_DESCRIPTION = (
-    "Get buyers without paid ads: Claude reads where your buyers look, says what to post and where "
-    "this week, and drafts it for you to publish. Free website check, no account needed."
+    "Get buyers without paid ads: Claude reads where your buyers look, says where to post or promote your app "
+    "and what to write this week, and drafts it for you to publish. Free website check, no account needed. "
+    "A free account gets one action, Starter new ones every week."
 )
 # The 0.2.0 listing text, which read as if every skill needed an account.
 OLD_DESCRIPTION = (
@@ -44,6 +45,7 @@ IMAGE_FONT_SUFFIXES = {
 KEYWORDS = [
     "promptscout", "ai-visibility", "share-of-voice", "seo", "content-briefs", "geo",
     "aeo", "website-audit", "marketing", "growth", "get-customers",
+    "launch", "promote-app", "get-users", "indie-hackers",
 ]
 
 # Tools of the public website audit MCP server (tools/list on check.promptscout.app, 2026-11-11).
@@ -70,7 +72,7 @@ ENGINES = "ChatGPT, Gemini, Google AI Overviews, Perplexity and Bing Copilot"
 # How both READMEs open (task SL-2699); the engines follow as the evidence.
 FIRST_SENTENCE = (
     "PromptScout helps small companies get buyers without paid ads. It finds where your buyers look, "
-    "tells you what to post and where this week, and shows what changed after."
+    "tells you where to post or promote your app and what to write this week, and shows what changed after."
 )
 FREE_CHECK_TOOL = "promptscout_run_free_check"
 
@@ -299,7 +301,7 @@ class ManifestTests(unittest.TestCase):
 
     def test_version_and_keywords(self):
         plugin = json.loads(read(PLUGIN / ".claude-plugin" / "plugin.json"))
-        self.assertEqual(plugin["version"], "0.2.13")
+        self.assertEqual(plugin["version"], "0.2.14")
         self.assertEqual(plugin["keywords"], KEYWORDS)
 
 
@@ -790,6 +792,69 @@ class FirstMinuteTests(unittest.TestCase):
             for words in ("**With a free account**", "What should I post this week?", "**Without any account**",
                           "Is my website ready for AI search?"):
                 self.assertIn(words, text, path)
+
+
+class MakerQuestionTests(unittest.TestCase):
+    """Somebody who built an app finds the plugin by their own question."""
+
+    # Each question, and the words that must name what it asks for.
+    QUESTIONS = {
+        "promote my app": ("promote my app", "promote-app"),
+        "get users for my app": ("first users", "get-users"),
+        "where to post my app": ("post my app", "where to post"),
+        "get users": ("how to get customers, buyers or users", "get-users"),
+        "get customers": ("how to get customers", "get-customers"),
+        "Where do I promote my app to get users?": ("promote my app", "promote your app"),
+        "How do I get my first users?": ("how do I get my first users", "get-users"),
+        "I launched my app, what should I write and where?": ("what to post and where", "what to write"),
+    }
+    UNRELATED = ("write a unit test", "fix this bug", "deploy to staging", "translate this text")
+    # Words that say nothing about the subject.
+    SMALL = {"a", "an", "and", "the", "this", "to", "in", "for", "my", "me", "is", "it", "of", "on", "write"}
+
+    def skill(self):
+        return frontmatter(skill_text("acting-on-opportunities"))["description"]
+
+    def listing(self):
+        data = json.loads(read(PLUGIN / ".claude-plugin" / "plugin.json"))
+        return " ".join([data["description"], *data["keywords"]])
+
+    def test_each_question_is_named(self):
+        for question, (in_skill, in_listing) in self.QUESTIONS.items():
+            with self.subTest(question=question):
+                self.assertIn(in_skill, self.skill())
+                self.assertIn(in_listing, self.listing())
+
+    def test_other_work_is_not_named(self):
+        said = set(re.findall(r"[a-z]+", f"{self.skill()} {self.listing()}".lower()))
+        for question in self.UNRELATED:
+            subject = set(question.split()) - self.SMALL
+            self.assertEqual(subject & said, set(), question)
+
+    def test_texts_fit_their_directories(self):
+        # OpenAI's submission rules and the Agent Skills format: 1,024 characters for a description.
+        for text in (self.skill(), LISTING_DESCRIPTION):
+            self.assertLessEqual(len(text), 1024)
+
+    def test_no_description_promises_a_result(self):
+        market = json.loads(read(ROOT / ".claude-plugin" / "marketplace.json"))["description"]
+        for text in (self.skill(), self.listing(), market):
+            self.assertNotRegex(text, r"(?i)guarantee|\bwill (get|bring|rank)\b|\brank|\btop\b|more (users|sales|traffic)")
+
+    def test_a_free_check_comes_first_without_an_account_or_a_brand(self):
+        text = prose(dict(sections(skill_text("acting-on-opportunities")))[
+            "## Where to promote an app, before the first brand"])
+        order = ["open your answer with a free check", "offer the website check", "offer the free check",
+                 "say in one sentence what comes next"]
+        places = [text.index(words) for words in order]
+        self.assertEqual(places, sorted(places))
+        self.assertIn("Promise no users, sales or traffic.", text)
+
+    def test_readme_opens_with_the_questions_and_one_install_line(self):
+        opening = read(ROOT / "README.md").split("\n\n|")[0]
+        for words in ("Where can I post my app?", "How do I get my first users?", "Promote my app",
+                      "\n/plugin install promptscout --marketplace lukasz-starosta/promptscout-plugins\n"):
+            self.assertIn(words, opening)
 
 
 class ReadmeWritesTests(unittest.TestCase):

@@ -1,11 +1,19 @@
 # SEO skills for Claude that help your agent get you buyers without ads
 
 PromptScout helps small companies get buyers without paid ads. It finds where your buyers look,
-tells you what to post and where this week, and shows what changed after. Its evidence is AI
-answers: it asks ChatGPT, Gemini, Google AI Overviews, Perplexity and Bing Copilot, and shows how
-often they mention your brand and which pages they cite for your competitors.
+tells you where to post or promote your app and what to write this week, and shows what changed
+after. Its evidence is AI answers: it asks ChatGPT, Gemini, Google AI Overviews, Perplexity and
+Bing Copilot, and shows how often they mention your brand and which pages they cite for your
+competitors.
 
-Its SEO, AEO and GEO skills for Claude say what to post or change, where, and why there. The free
+Ask "Where can I post my app?", "How do I get my first users?" or "Promote my app". A free account
+gets one action, Starter new ones every week. Install it in Claude Code 2.1.275 or later:
+
+```text
+/plugin install promptscout --marketplace lukasz-starosta/promptscout-plugins
+```
+
+The SEO, AEO and GEO skills for Claude say what to post or change, where, and why there. The free
 website check needs no account. This repository holds one folder per plugin target:
 
 | Folder | Target | Status |
