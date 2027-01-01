@@ -1,5 +1,8 @@
 [
   {
+    "images_commit": "ec3ed52d5e6536cea34f4aa7ae324f53e951b2d6"
+  },
+  {
     "path": "/README.md",
     "live_url": "https://github.com/lukasz-starosta/promptscout-plugins",
     "behind_login": false,
